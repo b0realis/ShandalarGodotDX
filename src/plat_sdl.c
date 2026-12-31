@@ -4,7 +4,7 @@
 static SDL_Window*w;static SDL_Renderer*r;static SDL_Texture*t;static SDL_GameController*g;static bool quit;
 bool pf_init(void){
 	if(SDL_Init(SDL_INIT_VIDEO|SDL_INIT_GAMECONTROLLER))return false;
-	w=SDL_CreateWindow("ShandalarGodotDX",SDL_WINDOWPOS_CENTERED,SDL_WINDOWPOS_CENTERED,SW*3,SH*3,SDL_WINDOW_RESIZABLE);if(!w)return false;
+	w=SDL_CreateWindow("ShandalarGodotDX " VERSION,SDL_WINDOWPOS_CENTERED,SDL_WINDOWPOS_CENTERED,SW*3,SH*3,SDL_WINDOW_RESIZABLE);if(!w)return false;
 	r=SDL_CreateRenderer(w,-1,0);if(!r)return false;
 	SDL_RenderSetLogicalSize(r,SW,SH);SDL_RenderSetIntegerScale(r,SDL_TRUE);t=SDL_CreateTexture(r,SDL_PIXELFORMAT_RGB888,SDL_TEXTUREACCESS_STREAMING,SW,SH);SDL_ShowCursor(0);return t!=0;
 }

@@ -35,7 +35,8 @@ static void single(void){
 	int m=deck_make(1<<c|1<<(c+1+rn(4))%5,40,1+l,o);foe_color=c;duel_screen(d,n,o,m,20,20,foe[c],l);foe_color=-1;
 }
 int main(int argc,char**argv){
-	(void)argc;const char*h=getenv("DX_HOME");if(h)snprintf(home,sizeof home,"%s",h);
+	if(argc>1&&!strcmp(argv[1],"--version")){puts("ShandalarGodotDX " VERSION);return 0;}
+	const char*h=getenv("DX_HOME");if(h)snprintf(home,sizeof home,"%s",h);
 	cards_load(CARDS);char p[600];snprintf(p,600,"%s/art.bin",home);FILE*f=fopen(p,"rb");if(f)fclose(f);else{snprintf(p,500,"%s",argv[0]);char*s=strrchr(p,'/');if(s)strcpy(s+1,"art.bin");else strcpy(p,"art.bin");}
 	art_load(p);if(!pf_init())return 1;
 	const char*sd=getenv("DX_SEED");rseed(sd?(uint32_t)atoi(sd):(uint32_t)time(0)*2654435761u);int at=0,fr=0;

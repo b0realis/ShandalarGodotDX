@@ -2,6 +2,9 @@
 #ifndef UI_H
 #define UI_H
 #include "ai.h"
+#ifndef VERSION                             /* tools/build.sh gives the number in the file VERSION */
+#define VERSION "test"
+#endif
 #define SW 320
 #define SH 240
 enum{B_UP=1,B_DOWN=2,B_LEFT=4,B_RIGHT=8,B_A=16,B_B=32,B_X=64,B_Y=128,B_L=256,B_R=512,B_SEL=1024,B_START=2048,B_QUIT=4096};
