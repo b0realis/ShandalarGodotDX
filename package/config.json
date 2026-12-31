@@ -1,0 +1,6 @@
+{
+	"label": "ShandalarGodotDX",
+	"icon": "/mnt/SDCARD/App/ShandalarGodotDX/icon.png",
+	"launch": "launch.sh",
+	"description": "Walk, duel, collect"
+}

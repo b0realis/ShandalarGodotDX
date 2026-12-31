@@ -1,0 +1,980 @@
+# name|cost|types and subtypes|power/toughness|keywords|script|text
+# types: C creature, A artifact, E enchantment, I instant, S sorcery, L land. Aura: E+c creature, E+l land, E+a artifact.
+# script, statements split by ';':  do OP N TARGET | COST: OP N TARGET | up WHO [pay|may COST] OP N | a P/T kw | s TAG
+# COST letters: digits WUBRG, T tap, ! sacrifice, - take a counter, 1 once a turn is '@'
+Black Ward|W|E+c||| a 0/0 pro:B|Enchanted creature has protection from black.
+Blessing|WW|E+c|||hW: pump 1/1 host|W: Enchanted creature gets +1/+1 until end of turn.
+Blue Ward|W|E+c||| a 0/0 pro:U|Enchanted creature has protection from blue.
+Castle|3W|E|||s castle|Your untapped creatures get +0/+2.
+Circle of Protection: Black|1W|E|||1: cop B none|1: Prevent all damage to you from the next black source this turn.
+Circle of Protection: Blue|1W|E|||1: cop U none|1: Prevent all damage to you from the next blue source this turn.
+Circle of Protection: Green|1W|E|||1: cop G none|1: Prevent all damage to you from the next green source this turn.
+Circle of Protection: Red|1W|E|||1: cop R none|1: Prevent all damage to you from the next red source this turn.
+Circle of Protection: White|1W|E|||1: cop W none|1: Prevent all damage to you from the next white source this turn.
+Armageddon|3W|S|||do wipe L none|Destroy all lands.
+Balance|1W|S|||do balance 0 none|Players sacrifice lands and creatures and discard cards until both have as few as the one with the fewest.
+Conversion|2WW|E|||up me pay WW sacself 0;s conversion|All Mountains are Plains. Upkeep: pay WW or lose Conversion.
+Crusade|WW|E|||s crusade|White creatures get +1/+1.
+Death Ward|W|I|||do regen 1 cre|Regenerate target creature.
+Disenchant|1W|I|||do destroy 0 ae|Destroy target artifact or enchantment.
+Farmstead|WWW|E+l|||up host may WW life 1|Enchanted land's owner may pay WW each upkeep to gain 1 life.
+Green Ward|W|E+c||| a 0/0 pro:G|Enchanted creature has protection from green.
+Healing Salve|W|I|||do salve 3 any|Player gains 3 life, or prevent the next 3 damage to a creature this turn.
+Holy Armor|W|E+c||| a 0/2;hW: pump 0/1 host|Enchanted creature gets +0/+2. W: It gets +0/+1 until end of turn.
+Holy Strength|W|E+c||| a 1/2|Enchanted creature gets +1/+2.
+Karma|2WW|E|||up each karma 0|Each upkeep: 1 damage to that player for each Swamp they have.
+Lance|W|E+c||| a 0/0 first|Enchanted creature has first strike.
+Northern Paladin|2WW|C Knight|3/3||WWT: destroy 0 permB|WW, tap: Destroy target black permanent.
+Pearled Unicorn|2W|C Unicorn|2/2|||
+Purelace|W|I|||do lace W perm|Target permanent becomes white.
+Red Ward|W|E+c||| a 0/0 pro:R|Enchanted creature has protection from red.
+Resurrection|2WW|S|||do reanim 0 gycre|Return a creature from your graveyard to play.
+Righteousness|W|I|||do pump 7/7 blocker|Target blocking creature gets +7/+7 until end of turn.
+Samite Healer|1W|C Cleric|1/1||T: prevent 1 any|Tap: Prevent the next 1 damage to any target this turn.
+Savannah Lions|W|C Cat|2/1|||
+Serra Angel|3WW|C Angel|4/4|fly vigil||Attacking does not cause Serra Angel to tap.
+Swords to Plowshares|W|I|||do swords 0 cre|Remove target creature from the game. Its controller gains life equal to its power.
+Veteran Bodyguard|3WW|C Bodyguard|2/5||s bodyguard|While untapped, takes the damage unblocked creatures would deal to you.
+Wall of Swords|3W|C Wall|3/5|def fly||
+White Knight|WW|C Knight|2/2|first pro:B||
+White Ward|W|E+c||| a 0/0 pro:W|Enchanted creature has protection from white.
+Wrath of God|2WW|S|||do wipe C none|Destroy all creatures. They can't be regenerated.
+Air Elemental|3UU|C Elemental|4/4|fly||
+Ancestral Recall|U|I|||do draw 3 player|Target player draws 3 cards.
+Animate Artifact|3U|E+a|||s animate|Enchanted artifact is a creature with power and toughness equal to its cost.
+Blue Elemental Blast|U|I|||do blast 0 redany|Counter a red spell or destroy a red permanent.
+Braingeyser|XUU|S|||do draw X player|Target player draws X cards.
+Clone|3U|C Clone|0/0||s clone|Enters play as a copy of any creature in play.
+Control Magic|2UU|E+c|||s control|You control enchanted creature.
+Copy Artifact|1U|E|||s copyart|Enters play as a copy of any artifact in play.
+Counterspell|UU|I|||do counter 0 spell|Counter target spell.
+Creature Bond|1U|E+c|||s bond|When enchanted creature dies, its controller takes damage equal to its toughness.
+Flight|U|E+c||| a 0/0 fly|Enchanted creature has flying.
+Invisibility|UU|E+c||| a 0/0 invis|Only Walls can block enchanted creature.
+Jump|U|I|||do gain fly cre|Target creature gains flying until end of turn.
+Lifetap|UU|E|||s lifetap|You gain 1 life each time an opponent's Forest is tapped.
+Lord of Atlantis|UU|C Lord|2/2||s lordmer|Merfolk get +1/+1 and islandwalk.
+Mahamoti Djinn|4UU|C Djinn|5/6|fly||
+Mana Short|2U|I|||do manashort 0 player|Tap all of target player's lands and empty their mana pool.
+Merfolk of the Pearl Trident|U|C Merfolk|1/1|||
+Phantasmal Forces|3U|C Phantasm|4/1|fly|up me pay U sacself 0|Upkeep: pay U or lose Phantasmal Forces.
+Phantasmal Terrain|UU|E+l|||s terrain|Enchanted land becomes a basic land of your choice.
+Phantom Monster|3U|C Phantasm|3/3|fly||
+Pirate Ship|4U|C Ship|4/3||s island;T: dmg 1 any|Attacks only if the defender has an Island. Lost if you have no Islands. Tap: 1 damage to any target.
+Power Sink|XU|I|||do sink X spell|Counter target spell unless its caster pays X. If they don't, their lands are tapped.
+Prodigal Sorcerer|2U|C Wizard|1/1||T: dmg 1 any|Tap: 1 damage to any target.
+Psionic Blast|2U|I|||do psi 4 any|4 damage to any target and 2 damage to you.
+Psychic Venom|1U|E+l|||s venom|Each time enchanted land is tapped, its controller takes 2 damage.
+Sea Serpent|5U|C Serpent|5/5||s island|Attacks only if the defender has an Island. Lost if you have no Islands.
+Spell Blast|XU|I|||do spellblast X spell|Counter target spell whose cost is X.
+Stasis|1U|E|||up me pay U sacself 0;s stasis|Nobody untaps. Upkeep: pay U or lose Stasis.
+Steal Artifact|2UU|E+a|||s control|You control enchanted artifact.
+Thoughtlace|U|I|||do lace U perm|Target permanent becomes blue.
+Time Walk|1U|S|||do walk 0 none|Take another turn after this one.
+Timetwister|2U|S|||do twister 0 none|Both players shuffle hand and graveyard into their library and draw 7 cards.
+Twiddle|U|I|||do twiddle 0 acl|Tap or untap target land, creature or artifact.
+Unsummon|U|I|||do bounce 0 cre|Return target creature to its owner's hand.
+Wall of Air|1UU|C Wall|1/5|def fly||
+Wall of Water|1UU|C Wall|0/5|def|U: pump 1/0 self|U: +1/+0 until end of turn.
+Water Elemental|3UU|C Elemental|5/4|||
+Animate Dead|1B|S|||do animdead 0 gyall|Take a creature from either graveyard into play on your side. It gets -1/-0.
+Bad Moon|1B|E|||s badmoon|Black creatures get +1/+1.
+Black Knight|BB|C Knight|2/2|first pro:W||
+Bog Wraith|3B|C Wraith|3/3|walk:B||
+Cursed Land|2BB|E+l|||up host dmg 1|Enchanted land's controller takes 1 damage each upkeep.
+Dark Ritual|B|I|||do mana BBB none|Add BBB to your mana pool.
+Deathgrip|BB|E|||BB: counter 0 spellG|BB: Counter target green spell.
+Deathlace|B|I|||do lace B perm|Target permanent becomes black.
+Demonic Hordes|3BBB|C Demon|5/5||T: destroy 0 land;up me pay BBB hordes 0|Tap: Destroy target land. Upkeep: pay BBB or tap the Hordes and lose a land.
+Demonic Tutor|1B|S|||do tutor 0 none|Search your library for a card and put it into your hand.
+Drain Life|X1B|S|||s blackx;do drain X any|X damage to any target; you gain as much life. X is paid with black mana.
+Drudge Skeletons|1B|C Skeletons|1/1||B: regen 1 self|B: Regenerate.
+Evil Presence|B|E+l|||s presence|Enchanted land is a Swamp.
+Fear|BB|E+c||| a 0/0 fear|Only black and artifact creatures can block enchanted creature.
+Frozen Shade|2B|C Shade|0/1||B: pump 1/1 self|B: +1/+1 until end of turn.
+Gloom|2B|E|||s gloom|White spells cost 3 more. So do white enchantments' abilities.
+Howl from Beyond|XB|I|||do pump X/0 cre|Target creature gets +X/+0 until end of turn.
+Hypnotic Specter|1BB|C Specter|2/2|fly|s hypno|An opponent damaged by Hypnotic Specter discards a card at random.
+Lord of the Pit|4BBB|C Demon|7/7|fly trample|up me pit 0|Upkeep: sacrifice another creature or take 7 damage.
+Mind Twist|XB|S|||do discardr X player|Target player discards X cards at random.
+Nether Shadow|BB|C Shadow|1/1|haste|s nether|Can attack at once. Upkeep: returns from your graveyard if 3 creatures lie above it.
+Nightmare|5B|C Nightmare|0/0|fly|s swamps|Power and toughness equal the number of your Swamps.
+Paralyze|B|E+c|||s paralyze;up host may 4 untaphost 0|Tap enchanted creature. It stays tapped unless its controller pays 4 in their upkeep.
+Pestilence|2BB|E|||B: pest 1 none;s pest|B: 1 damage to each creature and each player. Lost at end of turn if no creature is in play.
+Plague Rats|2B|C Rats|0/0||s rats|Power and toughness equal the number of Plague Rats in play.
+Raise Dead|B|S|||do raise 0 gycre|Return a creature from your graveyard to your hand.
+Royal Assassin|1BB|C Assassin|1/1||T: destroy 0 tapped|Tap: Destroy target tapped creature.
+Sacrifice|B|I|||do sacmana 0 owncre|Sacrifice a creature. Add B for each mana in its cost.
+Scathe Zombies|2B|C Zombies|2/2|||
+Scavenging Ghoul|3B|C Ghoul|2/2||s ghoul;-: regen 1 self|End of turn: gets a counter for each creature that died. Remove a counter: Regenerate.
+Sengir Vampire|3BB|C Vampire|4/4|fly|s sengir|Gets +1/+1 each time a creature it damaged this turn dies.
+Simulacrum|1B|I|||do simul 0 owncre|Gain life equal to the damage you took this turn; your target creature takes as much.
+Sinkhole|BB|S|||do destroy 0 land|Destroy target land.
+Terror|1B|I|||do bury 0 nbcre|Destroy target creature that is neither black nor an artifact. It can't regenerate.
+Unholy Strength|B|E+c||| a 2/1|Enchanted creature gets +2/+1.
+Wall of Bone|2B|C Wall|1/4|def|B: regen 1 self|B: Regenerate.
+Warp Artifact|BB|E+a|||up host dmg 1|Enchanted artifact's controller takes 1 damage each upkeep.
+Weakness|B|E+c||| a -2/-1|Enchanted creature gets -2/-1.
+Will-o'-the-Wisp|B|C Wisp|0/1|fly|B: regen 1 self|B: Regenerate.
+Zombie Master|1BB|C Lord|2/3||s zombiemaster|Zombies have swampwalk and B: Regenerate.
+Burrowing|R|E+c||| a 0/0 walk:R|Enchanted creature has mountainwalk.
+Chaoslace|R|I|||do lace R perm|Target permanent becomes red.
+Disintegrate|XR|S|||do disint X any|X damage to any target. A creature killed this way can't regenerate and leaves the game.
+Dragon Whelp|2RR|C Dragon|2/3|fly|R: whelp 1/0 self|R: +1/+0 until end of turn. Used more than 3 times a turn, the Whelp dies at end of turn.
+Dwarven Demolition Team|2R|C Dwarves|1/1||T: destroy 0 wall|Tap: Destroy target Wall.
+Dwarven Warriors|2R|C Dwarves|1/1||T: gain unblock weakcre|Tap: Target creature with power 2 or less can't be blocked this turn.
+Earth Elemental|3RR|C Elemental|4/5|||
+Earthquake|XR|S|||do quake X none|X damage to each player and each creature without flying.
+Fire Elemental|3RR|C Elemental|5/4|||
+Fireball|XR|S|||do dmg X any|X damage to any target.
+Firebreathing|R|E+c|||hR: pump 1/0 host|R: Enchanted creature gets +1/+0 until end of turn.
+Flashfires|3R|S|||do wipe W none|Destroy all Plains.
+Goblin Balloon Brigade|R|C Goblins|1/1||R: gain fly self|R: Gains flying until end of turn.
+Goblin King|1RR|C Lord|2/2||s goblinking|Goblins get +1/+1 and mountainwalk.
+Granite Gargoyle|2R|C Gargoyle|2/2|fly|R: pump 0/1 self|R: +0/+1 until end of turn.
+Gray Ogre|2R|C Ogre|2/2|||
+Hill Giant|3R|C Giant|3/3|||
+Hurloon Minotaur|1RR|C Minotaur|2/3|||
+Ironclaw Orcs|1R|C Orcs|2/2||s ironclaw|Can't block creatures of power 2 or more.
+Keldon Warlord|2RR|C Lord|0/0||s warlord|Power and toughness equal the number of your creatures that are not Walls.
+Lightning Bolt|R|I|||do dmg 3 any|3 damage to any target.
+Mana Flare|2R|E|||s flare|Every land tapped for mana gives one more mana.
+Manabarbs|3R|E|||s barbs|A player takes 1 damage for each land they tap for mana.
+Mons's Goblin Raiders|R|C Goblins|1/1|||
+Orcish Artillery|1RR|C Orcs|1/3||T: artil 2 any|Tap: 2 damage to any target and 3 damage to you.
+Orcish Oriflamme|3R|E|||s oriflamme|Your attacking creatures get +1/+0.
+Power Surge|RR|E|||up each surge 0|Each upkeep: that player takes 1 damage for each land they left untapped.
+Red Elemental Blast|R|I|||do blast 0 blueany|Counter a blue spell or destroy a blue permanent.
+Roc of Kher Ridges|3R|C Roc|3/3|fly||
+Sedge Troll|2R|C Troll|2/2||s sedge;B: regen 1 self|+1/+1 while you have a Swamp. B: Regenerate.
+Shatter|1R|I|||do destroy 0 art|Destroy target artifact.
+Shivan Dragon|4RR|C Dragon|5/5|fly|R: pump 1/0 self|R: +1/+0 until end of turn.
+Smoke|RR|E|||s smoke|Players untap only one creature each turn.
+Stone Rain|2R|S|||do destroy 0 land|Destroy target land.
+Tunnel|R|I|||do bury 0 wall|Destroy target Wall. It can't regenerate.
+Uthden Troll|2R|C Troll|2/2||R: regen 1 self|R: Regenerate.
+Wall of Fire|1RR|C Wall|0/5|def|R: pump 1/0 self|R: +1/+0 until end of turn.
+Wall of Stone|1RR|C Wall|0/8|def||
+Wheel of Fortune|2R|S|||do wheel 0 none|Both players discard their hands and draw 7 cards.
+Aspect of Wolf|1G|E+c|||s wolf|Enchanted creature gets +1/+1 for every two Forests you have. An odd one adds +0/+1.
+Berserk|G|I|||do berserk 0 cre|Target creature's power doubles and it gains trample. If it attacked, it dies at end of turn.
+Birds of Paradise|G|C Mana Birds|0/1|fly|T: mana any none|Tap: Add one mana of any color.
+Channel|GG|S|||do channel 0 none|Until end of turn you may pay 1 life for 1 colorless mana.
+Cockatrice|3GG|C Cockatrice|2/4|fly|s basilisk|Destroys any creature but a Wall that blocks it or that it blocks, at end of combat.
+Craw Wurm|4GG|C Wurm|6/4|||
+Elvish Archers|1G|C Elves|2/1|first||
+Fastbond|G|E|||s fastbond|Play any number of lands. Each after the first costs you 1 life.
+Fog|G|I|||do fog 0 none|Creatures deal no combat damage this turn.
+Force of Nature|2GGGG|C Force|8/8|trample|up me pay GGGG dmg 8|Upkeep: pay GGGG or take 8 damage.
+Fungusaur|3G|C Fungusaur|2/2||s fungus|Gets a +1/+1 counter each time it is damaged and lives.
+Giant Growth|G|I|||do pump 3/3 cre|Target creature gets +3/+3 until end of turn.
+Giant Spider|3G|C Spider|2/4|reach||
+Grizzly Bears|1G|C Bears|2/2|||
+Hurricane|XG|S|||do hurricane X none|X damage to each player and each creature with flying.
+Ice Storm|2G|S|||do destroy 0 land|Destroy target land.
+Instill Energy|G|E+c||| a 0/0 haste;ht@: untap 0 host|Enchanted creature can attack at once. Once each turn you may untap it.
+Ironroot Treefolk|4G|C Treefolk|3/5|||
+Ley Druid|2G|C Cleric|1/1||T: untap 0 land|Tap: Untap target land.
+Lifeforce|GG|E|||GG: counter 0 spellB|GG: Counter target black spell.
+Lifelace|G|I|||do lace G perm|Target permanent becomes green.
+Living Lands|3G|E|||s livinglands|All Forests are 1/1 creatures.
+Llanowar Elves|G|C Elves|1/1||T: mana G none|Tap: Add G.
+Lure|1GG|E+c|||s lure|All creatures able to block enchanted creature must do so.
+Regeneration|1G|E+c|||hG: regen 1 host|G: Regenerate enchanted creature.
+Regrowth|1G|S|||do regrow 0 gyany|Return a card from your graveyard to your hand.
+Scryb Sprites|G|C Faeries|1/1|fly||
+Shanodin Dryads|G|C Nymphs|1/1|walk:G||
+Stream of Life|XG|S|||do life X player|Target player gains X life.
+Thicket Basilisk|3GG|C Basilisk|2/4||s basilisk|Destroys any creature but a Wall that blocks it or that it blocks, at end of combat.
+Tranquility|2G|S|||do wipe E none|Destroy all enchantments.
+Tsunami|3G|S|||do wipe U none|Destroy all Islands.
+Verduran Enchantress|1GG|C Enchantress|0/2||s enchantress|Draw a card each time you cast an enchantment.
+Wall of Brambles|2G|C Wall|2/3|def|G: regen 1 self|G: Regenerate.
+Wall of Ice|2G|C Wall|0/7|def||
+Wall of Wood|G|C Wall|0/3|def||
+Wanderlust|2G|E+c|||up host dmg 1|Enchanted creature's controller takes 1 damage each upkeep.
+War Mammoth|3G|C Mammoth|3/3|trample||
+Web|G|E+c||| a 0/2 reach|Enchanted creature gets +0/+2 and can block flying creatures.
+Wild Growth|G|E+l|||s wild|Enchanted land gives an extra G when tapped for mana.
+Ankh of Mishra|2|A|||s ankh|A player takes 2 damage for each land they put into play.
+Basalt Monolith|3|A||nountap|T: mana 3 none;3: untap 0 self|Does not untap by itself. Tap: Add 3. Pay 3: Untap.
+Black Lotus|0|A|||T!: mana one3 none|Tap, sacrifice: Add 3 mana of one color.
+Black Vise|1|A|||up opp vise 0|Opponent's upkeep: 1 damage for each card over 4 in their hand.
+Celestial Prism|3|A|||2T: mana one1 none|2, tap: Add one mana of any color.
+Conservator|4|A|||3T: preventme 2 none|3, tap: Prevent the next 2 damage to you this turn.
+Copper Tablet|2|A|||up each dmg 1|Each upkeep: 1 damage to that player.
+Crystal Rod|1|A|||s cupU|Pay 1 to gain 1 life when a blue spell is cast.
+Dingus Egg|4|A|||s dingus|A player takes 2 damage for each of their lands that goes to the graveyard.
+Disrupting Scepter|3|A|||3T: discard 1 playerS|3, tap: Target player discards a card. Only on your turn.
+Gauntlet of Might|4|A|||s gauntlet|Red creatures get +1/+1. Mountains give an extra R.
+Glasses of Urza|1|A|||T: look 0 opp|Tap: Look at your opponent's hand.
+Howling Mine|2|A|||s mine|Each player draws an extra card in their draw step.
+Icy Manipulator|4|A|||1T: tap 0 acl|1, tap: Tap target land, creature or artifact.
+Iron Star|1|A|||s cupR|Pay 1 to gain 1 life when a red spell is cast.
+Ivory Cup|1|A|||s cupW|Pay 1 to gain 1 life when a white spell is cast.
+Jayemdae Tome|4|A|||4T: draw 1 you|4, tap: Draw a card.
+Juggernaut|4|AC Juggernaut|5/3|must|s juggernaut|Attacks each turn if able. Walls can't block it.
+Kormus Bell|4|A|||s kormus|All Swamps are 1/1 black creatures.
+Living Wall|4|AC Wall|0/6|def|1: regen 1 self|1: Regenerate.
+Mana Vault|1|A||nountap|T: mana 3 none;up me may 4 untapself 0;s vault|Tap: Add 3. Does not untap unless you pay 4 in your upkeep; takes 1 life while tapped.
+Meekstone|1|A|||s meek|Creatures of power 3 or more do not untap.
+Mox Emerald|0|A|||T: mana G none|Tap: Add G.
+Mox Jet|0|A|||T: mana B none|Tap: Add B.
+Mox Pearl|0|A|||T: mana W none|Tap: Add W.
+Mox Ruby|0|A|||T: mana R none|Tap: Add R.
+Mox Sapphire|0|A|||T: mana U none|Tap: Add U.
+Nevinyrral's Disk|4|A|||1T: wipe D none;s disk|Enters play tapped. 1, tap: Destroy all creatures, artifacts and enchantments.
+Obsianus Golem|6|AC Golem|4/6|||
+Rod of Ruin|4|A|||3T: dmg 1 any|3, tap: 1 damage to any target.
+Sol Ring|1|A|||T: mana 2 none|Tap: Add 2.
+Soul Net|1|A|||s soulnet|Pay 1 to gain 1 life when a creature dies.
+Sunglasses of Urza|3|A|||s sunglasses|You may spend white mana as red mana.
+The Hive|5|A|||5T: token Wasp none|5, tap: Put a 1/1 flying Wasp into play.
+Throne of Bone|1|A|||s cupB|Pay 1 to gain 1 life when a black spell is cast.
+Winter Orb|2|A|||s orb|While it is untapped, players untap only one land each turn.
+Wooden Sphere|1|A|||s cupG|Pay 1 to gain 1 life when a green spell is cast.
+Badlands||L BR|||land|Tap: Add B or R.
+Bayou||L BG|||land|Tap: Add B or G.
+Plateau||L RW|||land|Tap: Add R or W.
+Savannah||L GW|||land|Tap: Add G or W.
+Scrubland||L WB|||land|Tap: Add W or B.
+Taiga||L RG|||land|Tap: Add R or G.
+Tropical Island||L GU|||land|Tap: Add G or U.
+Tundra||L WU|||land|Tap: Add W or U.
+Underground Sea||L UB|||land|Tap: Add U or B.
+Volcanic Island||L UR|||land|Tap: Add U or R.
+Plains||L W|||land|Tap: Add W.
+Island||L U|||land|Tap: Add U.
+Swamp||L B|||land|Tap: Add B.
+Mountain||L R|||land|Tap: Add R.
+Forest||L G|||land|Tap: Add G.
+# the rest of the 1997 cards; "=a" and "=q" mark first printings of two sets that two cards ask about
+Animate Wall|W|E+c.wall||| a 0/0 nodef|Enchanted Wall can attack.
+Benalish Hero|W|C Soldier|1/1|band||Banding.
+Blaze of Glory|W|I|||w A;do blaze 0 cre.opp|Before blocks: target creature of theirs blocks every attacker it can.
+Consecrate Land|W|E+l|||s consecrate|Enchanted land can't be destroyed or enchanted by others.
+Guardian Angel|XW|I|||do prevent X any|Prevent the next X damage to any target.
+Island Sanctuary|1W|E|||s sanctuary|Skip your draw: until your next turn only flying and islandwalking creatures can attack you.
+Mesa Pegasus|1W|C Pegasus|1/1|fly band||Banding.
+Personal Incarnation|3WWW|C Avatar|6/6||0: redir 1 self;on dies halflife 0 you|0: The next 1 damage to it goes to you. When it dies you lose half your life.
+Reverse Damage|1WW|I|||do cop *v none|The next damage to you from one source is gained as life instead.
+Drain Power|UU|S|||do drainpower 0 player|Take the mana of all target player's untapped lands.
+Feedback|2U|E+e|||up host dmg 1|1 damage to the enchantment's controller in each of their upkeeps.
+Magical Hack|U|I|||do hack 0 perm|Change one basic land type into another on target card.
+Power Leak|1U|E+e|||up host may 2 dmg 2|The enchantment's controller takes 2 damage each upkeep unless they pay 2.
+Siren's Call|U|I|||w n;do all siren 0 cre.opp|On their turn before attacks: their creatures must attack. Those that don't are destroyed.
+Sleight of Mind|U|I|||do sleight 0 perm|Change one color word into another on target card.
+Vesuvan Doppelganger|3UU|C Doppelganger|0/0||s clone;s vesuvan|Enters as a copy of any creature, but stays blue.
+Volcanic Eruption|XUUU|S|||do volcano X none|Destroy X Mountains. That much damage to each creature and player.
+Contract from Below|B|S|||do contract 0 none|Discard your hand, stake the top card of your library and draw seven.
+Darkpact|BBB|S|||do darkpact 0 none|Swap a staked card for the top card of your library.
+Demonic Attorney|1BB|S|||do attorney 0 none|Each player stakes the top card of their library.
+Lich|BBBB|E|||on enter lichin 0 none;s lich|You can't die of damage. Gain life: draw cards. Take damage: give up that many cards. If Lich goes, you lose.
+Nettling Imp|2B|C Imp|1/1||nT: siren 0 cre.opp.nowall|On their turn: target creature must attack or be destroyed.
+Earthbind|R|E+c||| a 0/0 nofly;on enter earthbind 0 host|Enchanted creature loses flying and takes 2 damage if it had it.
+False Orders|R|I|||w B;do orders 0 cre.opp.blk|Take target blocker out of combat. You may let it block another attacker.
+Fork|RR|I|||do fork 0 spell.is|Copy target instant or sorcery. You choose the copy's target.
+Raging River|RR|E|||s river|When you attack, blockers and attackers take a bank of the river. Walkers only block on their own side.
+Rock Hydra|XRR|C Hydra|0/0||on enter ctr X self;R: prevent 1 self;uRRR: ctr 1 self;s hydra|Enters with X heads (+1/+1). Each damage takes a head instead. R: Prevent 1. Upkeep, RRR: A new head.
+Stone Giant|2RR|C Giant|3/4||T: gain fly cre.own.light;& doom 0 same|Tap: Your creature with toughness below its power flies, and is destroyed at end of turn.
+Two-Headed Giant of Foriys|4R|C Giant|4/4|trample|s two|Can block two attackers.
+Camouflage|G|I|||w A;do camo 0 none|After you attack: their blockers face random attackers.
+Gaea's Liege|3GGG|C Avatar|0/0||s liege;T: forestize 0 land|As big as your Forests, or theirs when attacking. Tap: Target land is a Forest while it lives.
+Kudzu|1GG|E+l|||on tap kudzu 0 none|When enchanted land is tapped it is destroyed, and its owner moves Kudzu to another land.
+Living Artifact|G|E+a|||on hurt ctr X self;up me vital 0|Damage to you becomes counters here. Each upkeep turn one into 1 life.
+Natural Selection|G|I|||do arrange 3 player|Put the top three cards of target library in any order, or shuffle it.
+Timber Wolves|G|C Wolves|1/1|band||Banding.
+Clockwork Beast|6|AC Beast|0/4||on enter ctr 7 self;s clock;uTX: wind X/7 self|Enters with seven +1/+0 counters, loses one each combat. Upkeep, X, tap: Wind it up again.
+Cyclopean Tomb|4|A|||u2T: mire 0 land|Upkeep, 2, tap: Target land becomes a Swamp for good.
+Forcefield|3|A|||1: cop *f none|1: The next unblocked attacker deals only 1 damage to you.
+Helm of Chatzuk|1|A|||1T: gain band cre|1, tap: Target creature gains banding this turn.
+Illusionary Mask|2|A|||mX: mask X none|X: Put a creature of cost X or less from your hand into play.
+Jade Monolith|4|A|||1: monolith 0 cre|1: The next damage to target creature is dealt to you instead.
+Jade Statue|4|A|||b2: become 3/6 self|2, in combat: It is a 3/6 creature this turn.
+Library of Leng|1|A|||s leng|No hand limit. Cards you must discard may go on top of your library.
+Time Vault|2|A||entap nountap|T: walk 0 none;s timevault|Enters tapped. Skip a turn to untap it. Tap: Take an extra turn.
+Alabaster Potion|XWW|I|||do salve X any|Target player gains X life, or prevent X damage to target creature.
+Amrou Kithkin|WW|C Kithkin|1/1|nobig||Can't be blocked by power 3 or more.
+Angry Mob|2WW|C Townsfolk|2/2|trample|s mob|On your turn it gets +1/+1 for each Swamp they have.
+Brainwash|W|E+c|||s brainwash|Enchanted creature can't attack unless its controller pays 3.
+=q
+Circle of Protection: Artifacts|1W|E|||2: cop A none|2: Prevent the next damage to you from an artifact.
+=x
+Divine Transformation|2WW|E+c||| a 3/3|Enchanted creature gets +3/+3.
+Elder Land Wurm|4WWW|C Wurm|5/5|def trample|on blk pgain nodef self|Once it has blocked it can attack.
+=a
+Eye for an Eye|WW|I|||do cop *e none|The next damage to you from one source is dealt to its player too.
+=x
+Fortified Area|1WW|E|||st 1/0 band cre.own.wall|Your Walls get +1/+0 and banding.
+Kismet|3W|E|||s kismet|Their artifacts, creatures and lands enter tapped.
+Land Tax|W|E|||up me landtax 0|Upkeep: if they have more lands, take up to three basic lands from your library.
+Morale|1WW|I|||do all pump 1/1 cre.atk|Attackers get +1/+1 this turn.
+Osai Vultures|1W|C Bird|1/1|fly|on end carrion 1 self;s charge;#: pump 1/1 self|Turns with a death give it a counter. Remove two: +1/+1 this turn.
+=a
+Piety|2W|I|||do all pump 0/3 cre.blk|Blockers get +0/+3 this turn.
+=x
+Pikemen|1W|C Soldier|1/1|first band||Banding.
+Seeker|2WW|E+c||| a 0/0 artwhite|Only artifact or white creatures can block enchanted creature.
+Spirit Link|W|E+c|||on dealt life X you|You gain the damage enchanted creature deals as life.
+Tundra Wolves|W|C Wolves|1/1|first||
+Visions|W|S|||do peek 5 player|See the top five cards of target library. You may shuffle it.
+Apprentice Wizard|1UU|C Wizard|0/1||UT: mana 3 none|U, tap: Add 3.
+Backfire|U|E+c|||on hitp leech 0 none|Damage enchanted creature deals to you is dealt to its controller too.
+=q
+Energy Flux|2U|E|||s flux|Each artifact is given up in its upkeep unless 2 is paid.
+=x
+Energy Tap|U|S|||do tapmana 0 cre.own.untapped|Tap your creature and add mana equal to its cost.
+Erosion|UUU|E+l|||up host erosion 0|The land is destroyed in its upkeep unless 1 mana or 1 life is paid.
+Flood|U|E|||UU: tap 0 cre.nofly|UU: Tap target creature without flying.
+Gaseous Form|2U|E+c||| a 0/0 nocd,nocdt|Enchanted creature deals and takes no combat damage.
+Ghost Ship|2UU|C Ship|2/4|fly|UUU: regen 1 self|UUU: Regenerate.
+Giant Tortoise|1U|C Tortoise|1/1||s tortoise|+0/+3 while untapped.
+=q
+Hurkyl's Recall|1U|I|||do hurkyl 0 player|Target player takes all their artifacts back to hand.
+=a
+Island Fish Jasconius|4UUU|C Fish|6/8|nountap|s island;up me may UUU untapself 0|Doesn't untap unless you pay UUU in upkeep. Needs Islands to attack and to live.
+=x
+Leviathan|5UUUU|C Leviathan|10/10|trample nountap entap|s levi;up me leviathan 0|Enters tapped. Untapping it costs two Islands, and so does each attack.
+Mind Bomb|U|S|||do mindbomb 0 none|3 damage to each player, 1 less for each card they discard.
+Psionic Entity|4U|C Entity|2/2||T: dmg 2 any;& dmg 3 self|Tap: 2 damage to any target and 3 to itself.
+Relic Bind|2U|E+a.opp|||on tap dmg 1 player|When enchanted artifact is tapped, 1 damage to target player.
+Segovian Leviathan|4U|C Leviathan|3/3|walk:U||
+=a
+Sindbad|1U|C Sailor|1/1||T: sindbad 0 none|Tap: Draw a card. If it isn't a land, discard it.
+=x
+Sunken City|UU|E|||up me pay UU sacself 0;st 1/1 - cre.U|Blue creatures get +1/+1. Costs UU each upkeep.
+Time Elemental|2U|C Elemental|0/2||on eoc sacself 0 none;& dmg 5 you;2UUT: bounce 0 perm.bare|2UU, tap: Return target unenchanted card to its owner's hand. If it fights it is lost and you take 5.
+=a
+Unstable Mutation|U|E+c||| a 3/3;up host perm -1/-1 host|+3/+3, but it shrinks by -1/-1 each upkeep.
+=x
+Zephyr Falcon|1U|C Falcon|1/1|fly vigil||
+Abomination|3BB|C Abomination|2/6||on bnb doomc 0 oth.G.W|Destroys green and white creatures it fights, at end of combat.
+Ashes to Ashes|1BB|S|||do pick2 exile 0 cre.nonart;& dmg 5 you|Remove two creatures that aren't artifacts. You take 5.
+Blight|BB|E+l|||on tap destroy 0 host|When enchanted land is tapped it is destroyed.
+Bog Imp|1B|C Imp|1/1|fly||
+Carrion Ants|2BB|C Ants|0/1||1: pump 1/1 self|1: +1/+1 this turn.
+Cosmic Horror|3BBB|C Horror|7/7|first|up me pay 3BBB dmg 7;& sacself 0|Costs 3BBB each upkeep, or it is lost and you take 7.
+Cyclopean Mummy|1B|C Mummy|2/1||s exiledies|When it dies it is removed from the duel.
+=a
+El-Hajjâj|1BB|C El-Hajjaj|1/1||on dealt life X you|You gain the damage it deals as life.
+Erg Raiders|1B|C Raiders|2/3||on myend erg 2 you|If it doesn't attack on your turn you take 2.
+=x
+Greed|3B|E|||Bl2: draw 1 you|B and 2 life: Draw a card.
+=a
+Junún Efreet|1BB|C Efreet|3/3|fly|up me pay BB sacself 0|Costs BB each upkeep.
+=x
+Lost Soul|1BB|C Lost Soul|2/1|walk:B||
+Marsh Gas|B|I|||do all pump -2/0 cre|All creatures get -2/-0 this turn.
+Murk Dwellers|3B|C Murk Dwellers|2/2||on unb pump 2/0 self|+2/+0 when it isn't blocked.
+Pit Scorpion|2B|C Scorpion|1/1||on hitp poison 1 oth|Damage to a player also gives a poison counter. Ten are deadly.
+Rag Man|2BB|C Rag Man|2/1||tBBBT: ragman 0 opp|BBB, tap: See their hand; a random creature card is discarded.
+=a
+Sorceress Queen|1BB|C Sorceress|1/1||T: setpt 0/2 cre.other|Tap: Another creature is 0/2 this turn.
+=x
+Spirit Shackle|BB|E+c|||on tap perm 0/-2 host|Each time enchanted creature is tapped it gets -0/-2 for good.
+Uncle Istvan|1BBB|C Uncle Istvan|1/3|nodmgcre||Creatures can't damage it.
+Vampire Bats|B|C Bats|0/1|fly|&B: pump 1/0 self|B: +1/+0 this turn. Twice each turn.
+Word of Binding|XBB|S|||do pickX tap 0 cre.untapped|Tap X creatures.
+=q
+Xenic Poltergeist|1BB|C Poltergeist|1/1||T: poltergeist 0 art.noncre|Tap: Target artifact is a creature as big as its cost until your next upkeep.
+=a
+Ali Baba|R|C Ali Baba|1/1||R: tap 0 cre.wall|R: Tap target Wall.
+=x
+Ball Lightning|RRR|C Ball Lightning|6/1|trample haste|on end sacself 0 none|Attacks at once. Gone at end of turn.
+=a
+Bird Maiden|2R|C Bird Maiden|1/2|fly||
+=x
+Blood Lust|1R|I|||do bloodlust 0 cre|Target creature gets +4/-4 this turn, but keeps at least 1 toughness.
+Brothers of Fire|1RR|C Brothers|2/2||1RR: dmg 1 any;& dmg 1 you|1RR: 1 damage to any target and 1 to you.
+Cave People|1RR|C Cave People|1/4||on atk pump 1/-2 self;1RRT: gain walk:R cre|+1/-2 when attacking. 1RR, tap: Target creature gains mountainwalk.
+Crimson Manticore|2RR|C Manticore|2/2|fly|RT: dmg 1 cre.fight|R, tap: 1 damage to target attacker or blocker.
+=q
+Detonate|XR|S|||do bury 0 art.cmcx;& dmg X ctl|Destroy target artifact of cost X. X damage to its controller.
+=x
+Eternal Warrior|R|E+c||| a 0/0 vigil|Attacking doesn't tap enchanted creature.
+Fissure|3RR|I|||do bury 0 cl|Bury target creature or land.
+Giant Strength|RR|E+c||| a 2/2|Enchanted creature gets +2/+2.
+Goblin Rock Sled|1R|C Rock Sled|3/1|trample|s mountatk;s tired|Attacks only if they have a Mountain, and rests a turn after.
+=a
+Hurr Jackal|R|C Jackal|1/1||T: noreg 0 cre|Tap: Target creature can't regenerate this turn.
+=x
+Immolation|R|E+c||| a 2/-2|Enchanted creature gets +2/-2.
+Inferno|5RR|I|||do pest 6 none|6 damage to each creature and player.
+=a
+Magnetic Mountain|1RR|E|||s magnetic|Blue creatures don't untap unless 4 is paid for each in upkeep.
+=x
+Mana Clash|R|S|||do manaclash 0 none|Both flip coins; each tails is 1 damage to that player, until both flip heads.
+Pyrotechnics|4R|S|||do pick4 dmg 1 any|Deal 4 damage, 1 at a time, among any targets.
+Sisters of the Flame|1RR|C Sisters|2/2||T: mana R none|Tap: Add R.
+Tempest Efreet|1RRR|C Efreet|3/3||!T: tempest 0 opp|Tap, give it up: They pay 10 life or you own a random card of their hand, and they own this.
+The Brute|1R|E+c||| a 1/0;hRRR: regen 1 host|+1/+0. RRR: Regenerate enchanted creature.
+Wall of Dust|2R|C Wall|1/4|def|on blk dust 0 oth|A creature it blocks can't attack next turn.
+Winds of Change|R|S|||do winds 0 none|Each player shuffles their hand away and draws as many.
+Carnivorous Plant|3G|C Wall|4/5|def||
+=q
+Crumble|G|I|||do bury 0 art;& life M ctl|Bury target artifact. Its controller gains its cost as life.
+=a
+Desert Twister|4GG|S|||do destroy 0 perm|Destroy target card in play.
+=x
+Durkwood Boars|4G|C Boars|4/4|||
+Elven Riders|3GG|C Riders|3/3|flywall||Only Walls and flying creatures can block it.
+Killer Bees|1GG|C Bees|0/1|fly|G: pump 1/1 self|G: +1/+1 this turn.
+Land Leeches|1GG|C Leeches|2/2|first||
+Marsh Viper|3G|C Viper|1/2||on hitp poison 2 oth|Damage to a player also gives two poison counters. Ten are deadly.
+=a
+Nafs Asp|G|C Asp|1/1||on hitp nafs 1 oth|A player it damages pays 1 at their next draw or loses 1 life.
+=x
+Pradesh Gypsies|2G|C Gypsies|1/1||1GT: pump -2/0 cre|1G, tap: Target creature gets -2/-0.
+Radjan Spirit|3G|C Spirit|3/2||T: gain nofly cre|Tap: Target creature loses flying this turn.
+Rebirth|3GGG|S|||do rebirth 0 none|Each player may stake a card to have 20 life.
+Sandstorm|G|I|||do all dmg 1 cre.atk|1 damage to each attacker.
+Sylvan Library|1G|E|||s sylvan|You may draw two more cards; then put two back or pay 4 life for each.
+=q
+Titania's Song|3G|E|||s song|Artifacts lose their abilities and are creatures as big as their cost.
+=x
+Untamed Wilds|2G|S|||do wilds 0 none|Put a basic land from your library into play.
+Venom|1GG|E+c|||on bnb doomc 0 oth.nowall|Non-Walls that fight enchanted creature are destroyed.
+Whirling Dervish|GG|C Dervish|1/1|pro:B|on end dervish 1 self|+1/+1 for good each turn it damages them.
+Winter Blast|XG|S|||do pickX winterblast 0 cre|Tap X creatures. Those with flying take 2.
+=a
+Aladdin's Lamp|10|A|||XT: lamp X none|X, tap: Your next draw is the best of the top X cards.
+Aladdin's Ring|8|A|||8T: dmg 4 any|8, tap: 4 damage to any target.
+=q
+Amulet of Kroog|2|A|||2T: prevent 1 any|2, tap: Prevent the next 1 damage to any target.
+Armageddon Clock|6|A|||up me ctr 1 self;on mydraw both N none;o%U4: unctr 1 self|One more counter each upkeep, and at your draw that much damage to both. 4, upkeep: Anyone removes one.
+Ashnod's Battle Gear|2|A|||2T: gear 2/-2 cre.own;s stay|2, tap: Your creature gets +2/-2 while this stays tapped.
+Battering Ram|2|AC Ram|1/1|band|on bbl doomc 0 oth.wall|Banding. Walls that block it are destroyed.
+=x
+Black Mana Battery|4|A|||2T: ctr 1 self;T~: manax B none|2, tap: Store B. Tap: Add B and all that is stored.
+Blue Mana Battery|4|A|||2T: ctr 1 self;T~: manax U none|2, tap: Store U. Tap: Add U and all that is stored.
+=a
+Bottle of Suleiman|4|A|||1!: suleiman 0 none|1, give it up: Flip a coin. A 5/5 flying Djinn, or 5 damage to you.
+Brass Man|1|AC Brass Man|1/3|nountap|up me may 1 untapself 0|Untaps only for 1 in your upkeep.
+=q
+Bronze Tablet|6|A||entap|4T: tablet 0 perm.opp.tok|4, tap: They pay 10 life, or you own target card of theirs and they own this.
+Clay Statue|4|AC Statue|3/1||2: regen 1 self|2: Regenerate.
+Clockwork Avian|5|AC Bird|0/4|fly|on enter ctr 4 self;s clock;uTX: wind X/4 self|Enters with four +1/+0 counters, loses one each combat. Upkeep, X, tap: Wind it up again.
+Colossus of Sardia|9|AC Golem|9/9|trample nountap|u9: untap 0 self|Untaps only for 9 in your upkeep.
+Coral Helm|3|A|||r3: pump 2/2 cre|3 and a random card: Target creature gets +2/+2.
+Cursed Rack|4|A|||s rack4|They can keep only four cards.
+=a
+Dancing Scimitar|4|AC Scimitar|1/5|fly||
+=x
+Diabolic Machine|7|AC Machine|4/4||3: regen 1 self|3: Regenerate.
+=q
+Dragon Engine|3|AC Engine|1/3||2: pump 1/0 self|2: +1/+0 this turn.
+=a
+Ebony Horse|3|A|||2T: untap 0 cre.own.atk;& gain nocd,nocdt same|2, tap: Untap your attacker; it deals and takes no combat damage.
+=x
+Fellwar Stone|2|A|||T: mana any none;s fellwar|Tap: Add a color their lands can make.
+=a
+Flying Carpet|4|A|||2T: gain fly cre|2, tap: Target creature flies this turn.
+=q
+Grapeshot Catapult|4|AC Catapult|2/3||T: dmg 1 cre.fly|Tap: 1 damage to target flying creature.
+=x
+Green Mana Battery|4|A|||2T: ctr 1 self;T~: manax G none|2, tap: Store G. Tap: Add G and all that is stored.
+=q
+Ivory Tower|1|A|||up me tower 4|Upkeep: 1 life for each card in your hand above four.
+=a
+Jandor's Saddlebags|2|A|||3T: untap 0 cre.tapped|3, tap: Untap target creature.
+=q
+Millstone|2|A|||2T: mill 2 player|2, tap: Two cards of target library go to the graveyard.
+Mishra's War Machine|7|AC Machine|5/5|band|up me warmachine 3|Banding. Upkeep: discard a card, or it taps and deals 3 to you.
+Onulet|3|AC Onulet|2/2||on dies life 2 you|When it dies you gain 2 life.
+Ornithopter|0|AC Ornithopter|0/2|fly||
+Primal Clay|4|AC Clay|0/1||on enter clay 0 none|Enters as a 3/3, a 2/2 with flying or a 1/6 Wall.
+=x
+Red Mana Battery|4|A|||2T: ctr 1 self;T~: manax R none|2, tap: Store R. Tap: Add R and all that is stored.
+=q
+Shapeshifter|6|AC Shapeshifter|0/7||on enter shift 0 none;up me shift 0|Its power is a number from 0 to 7 you choose each upkeep; its toughness is the rest of 7.
+Tawnos's Wand|4|A|||2T: gain unblock cre.weak|2, tap: Target creature of power 2 or less can't be blocked.
+Tawnos's Weaponry|2|A|||2T: gear 1/1 cre;s stay|2, tap: Target creature gets +1/+1 while this stays tapped.
+Tetravus|6|AC Tetravus|1/1|fly|on enter ctr 3 self;u-0: token Tetravite none;u0: tetra 0 none|Enters with three +1/+1 counters. Upkeep: turn counters into 1/1 fliers and back.
+The Rack|1|A|||up opp rack 3|In their upkeep: 1 damage for each card they hold below three.
+Triskelion|6|AC Triskelion|1/1||on enter ctr 3 self;-: dmg 1 any|Enters with three +1/+1 counters. Remove one: 1 damage to any target.
+Urza's Avenger|6|AC Avenger|4/4||0: pump -1/-1 self;& avenger 0 none|0: -1/-1 and flying, first strike, trample or banding this turn.
+Wall of Spears|3|AC Wall|2/3|first def||
+=x
+White Mana Battery|4|A|||2T: ctr 1 self;T~: manax W none|2, tap: Store W. Tap: Add W and all that is stored.
+=q
+Yotian Soldier|3|AC Soldier|1/4|vigil||
+Mishra's Factory||L =Factory|||T: mana 1 none;1: become 2/2 self;T: pump 1/1 cre.asm;s factory|Tap: Add 1. 1: A 2/2 creature this turn. Tap: An Assembly Worker gets +1/+1.
+=a
+Oasis||L =Oasis|||T: prevent 1 cre|Tap: Prevent the next 1 damage to target creature.
+=q
+Strip Mine||L =Mine|||T: mana 1 none;T!: destroy 0 land|Tap: Add 1. Tap, give it up: Destroy target land.
+=a
+Abu Ja'far|W|C Leper|0/1||on dies abu 0 none|When it dies, everything fighting it is buried.
+Army of Allah|1WW|I|||do all pump 2/0 cre.atk|Attackers get +2/+0 this turn.
+Camel|W|C Camel|0/1|band|s nomad|Banding. Deserts can't hurt it.
+Jihad|WWW|E|||s jihad|Choose a color. White creatures get +2/+1 while they have a card of it; when they don't, Jihad is lost.
+King Suleiman|1W|C King|1/1||T: destroy 0 cre.djinn|Tap: Destroy target Djinn or Efreet.
+Moorish Cavalry|2WW|C Cavalry|3/3|trample||
+Repentant Blacksmith|1W|C Smith|1/2|pro:R||
+War Elephant|3W|C Elephant|2/2|trample band||Banding.
+Dandân|UU|C Dandan|4/1||s island|Needs Islands: theirs to attack, yours to live.
+Fishliver Oil|1U|E+c||| a 0/0 walk:U|Enchanted creature has islandwalk.
+Flying Men|U|C Flying Men|1/1|fly||
+Merchant Ship|U|C Ship|0/2||s island;on unb life 2 you|2 life when it attacks and isn't blocked. Needs Islands.
+Old Man of the Sea|1UU|C Marid|2/3||T: steal 3 cre.weaker;s stay|Tap: Control target creature no stronger than it while it stays tapped.
+Serendib Djinn|2UU|C Djinn|5/6|fly|up me serdjinn 0;s noland|Upkeep: give up a land; if it is an Island you take 3.
+Serendib Efreet|2U|C Efreet|3/4|fly|up me dmg 1|1 damage to you each upkeep.
+Cuombajj Witches|BB|C Witches|1/3||T: dmg 1 any;& witches 1 none|Tap: 1 damage to any target, and 1 to a target they choose.
+Guardian Beast|3B|C Guardian|2/4||s gbeast|While untapped, your artifacts can't be destroyed, enchanted or taken.
+Hasran Ogress|BB|C Ogre|3/2||on atk pay 2 dmg 3 you|3 damage to you when it attacks, unless you pay 2.
+Juzám Djinn|2BB|C Djinn|5/5||up me dmg 1|1 damage to you each upkeep.
+Khabál Ghoul|2B|C Ghoul|1/1||on end carrion 0 self|+1/+1 for good for each creature that died this turn.
+Oubliette|1BB|E|||on enter jail 0 cre|Target creature is gone until Oubliette leaves play.
+Stone-Throwing Devils|B|C Devils|1/1|first||
+Aladdin|2RR|C Aladdin|1/1||1RRT: steal 1 art|1RR, tap: Control target artifact as long as you have Aladdin.
+Ali from Cairo|2RR|C Ali|0/1||s ali|Damage can't take you below 1 life.
+Desert Nomads|2R|C Nomads|2/2||s nomad|Desertwalk. Deserts can't hurt it.
+Kird Ape|R|C Ape|1/1||s kird|+1/+2 while you have a Forest.
+Mijae Djinn|RRR|C Djinn|6/3||on atk flipout 0 none|Flip a coin when it attacks: tails, it stays out.
+Rukh Egg|3R|C Egg|0/3||on dies rukh 0 none|When it dies a 4/4 flying Rukh hatches at end of turn.
+Ydwen Efreet|RRR|C Efreet|3/6||on blk flipout 0 none|Flip a coin when it blocks: tails, it stays out.
+Cyclone|2GG|E|||up me cyclone 0|A new counter each upkeep. Pay G for each: that much damage to everything. Or lose it.
+Drop of Honey|G|E|||up me honey 0|Upkeep: the weakest creature is buried. Lost when none are left.
+Erhnam Djinn|3G|C Djinn|4/5||up me erhnam 0|Upkeep: one of their creatures gains forestwalk until your next upkeep.
+Ghazbán Ogre|G|C Ogre|2/2||up me ghazban 0|Upkeep: the player with more life takes it.
+Ifh-Bíff Efreet|2GG|C Efreet|3/3|fly|oG: hurricane 1 none|G: 1 damage to each flying creature and each player. Anyone may use it.
+Metamorphosis|G|S|||do meta 0 none|Give up a creature: mana of one color, its cost and 1 more.
+Singing Tree|3G|C Tree|0/3||T: setpow 0 cre.atk|Tap: Target attacker has power 0 this turn.
+Wyluli Wolf|1G|C Wolf|1/1||T: pump 1/1 cre|Tap: Target creature gets +1/+1 this turn.
+=x
+City in a Bottle|2|A|||s bottle|Cards first printed in Arabian Nights can't be played and leave play.
+=a
+Jandor's Ring|6|A|||y2T: draw 1 you|2, tap, discard the card you just drew: Draw another.
+Jeweled Bird|1|A|||T: bird 0 none|Tap: Stake this in place of your other staked cards and draw a card.
+Pyramids|6|A|||2: destroy 0 aura.onland;2: save 0 land|2: Destroy an enchantment on a land, or save target land once this turn.
+Ring of Ma'rûf|5|A|||=5T: ring 0 none|5, tap, remove it: Your next draw is any card you wish for.
+Sandals of Abdallah|4|A|||2T: gain walk:U cre;& tie 0 same|2, tap: Target creature gains islandwalk. If it dies this turn the Sandals do too.
+Bazaar of Baghdad||L =Bazaar|||T: draw 2 you;& discard 3 you|Tap: Draw two cards, then discard three.
+City of Brass||L =City|||T: mana any none;on tap dmg 1 you|Tap: Add any color. 1 damage to you when it is tapped.
+Desert||L =Desert|||T: mana 1 none;ET: dmg 1 cre.atk;s desert|Tap: Add 1. Tap, end of combat: 1 damage to target attacker.
+Diamond Valley||L =Valley|||cT: life H you|Tap, give up a creature: Gain its toughness as life.
+Elephant Graveyard||L =Graveyard|||T: mana 1 none;T: regen 1 cre.eleph|Tap: Add 1, or regenerate target Elephant.
+Island of Wak-Wak||L =Wak|||T: setpow 0 cre.fly|Tap: Target flying creature has power 0 this turn.
+Library of Alexandria||L =Library|||T: mana 1 none;qT: draw 1 you|Tap: Add 1. Tap, with exactly seven cards in hand: Draw a card.
+=q
+Argivian Archaeologist|1WW|C Archaeologist|1/1||WWT: raise 0 gx.art|WW, tap: Take an artifact back from your graveyard.
+Argivian Blacksmith|1WW|C Smith|2/2||T: prevent 2 cre.art|Tap: Prevent the next 2 damage to target artifact creature.
+Artifact Ward|W|E+c||| a 0/0 noartblk,nodmgart,shrart|Artifacts can't block, damage or target enchanted creature.
+Damping Field|2W|E|||s damping|Players untap only one artifact each turn.
+Martyrs of Korlis|3WW|C Martyrs|1/6||s martyrs|While untapped it takes the damage artifacts would deal to you.
+Reverse Polarity|WW|I|||do polarity 0 none|Gain twice the damage artifacts dealt to you this turn.
+Drafna's Restoration|U|S|||do drafna 0 player|Put artifacts from target player's graveyard on top of their library.
+Power Artifact|UU|E+a|||s powerart|Its abilities cost 2 less, but at least 1.
+Reconstruction|U|S|||do raise 0 gx.art|Take an artifact back from your graveyard.
+Sage of Lat-Nam|1U|C Sage|1/2||aT: draw 1 you|Tap, give up an artifact: Draw a card.
+Transmute Artifact|UU|S|||do transmute 0 none|Give up an artifact to put another from your library into play, paying what it costs more.
+Artifact Possession|2B|E+a|||on tap dmg 2 hctl|2 damage to the artifact's controller whenever it is used.
+Gate to Phyrexia|BB|E|||cu@: destroy 0 art|Upkeep, give up a creature: Destroy target artifact.
+Haunting Wind|3B|E|||on atap dmg 1 ctl|1 damage to a player whenever they use an artifact.
+Phyrexian Gremlins|2B|C Gremlins|1/1||T: grem 0 art;s stay|Tap: Tap target artifact. It stays tapped while this does.
+Priest of Yawgmoth|1B|C Priest|1/2||aT: manax B0S none|Tap, give up an artifact: Add its cost in B.
+Yawgmoth Demon|4BB|C Demon|6/6|fly first|up me yawg 2|Upkeep: give up an artifact, or it taps and deals 2 to you.
+Artifact Blast|R|I|||do counter 0 spell.art|Counter target artifact spell.
+Atog|1R|C Atog|1/2||a: pump 2/2 self|Give up an artifact: +2/+2 this turn.
+Dwarven Weaponsmith|1R|C Dwarves|1/1||uaT: ctr 1 cre|Upkeep, tap, give up an artifact: Target creature gets +1/+1 for good.
+Goblin Artisans|R|C Goblins|1/1||T: artisans 0 none|Tap: Flip a coin. Heads: draw a card. Tails: your artifact spell is countered.
+Orcish Mechanics|2R|C Orcs|1/1||aT: dmg 2 any|Tap, give up an artifact: 2 damage to any target.
+Shatterstorm|2RR|S|||do all bury 0 art|Bury all artifacts.
+Argothian Pixies|1G|C Faeries|2/1|noartblk nodmgartc||Artifact creatures can't block or damage it.
+Argothian Treefolk|3GG|C Treefolk|3/5|nodmgart||Artifacts can't damage it.
+Citanul Druid|1G|C Druid|1/1||on ocast ctr 1 self.art|+1/+1 for good whenever they cast an artifact.
+Gaea's Avenger|1GG|C Avenger|1/1||s avenger|1 bigger for each artifact they have.
+Powerleech|GG|E|||on atap life 1 you.opp|Gain 1 life whenever they use an artifact.
+Ashnod's Altar|3|A|||c: mana 2 none|Give up a creature: Add 2.
+Ashnod's Transmogrant|1|A|||!T: ctr 1 cre.nonart;& mkart 0 same|Tap, give it up: Target creature gets +1/+1 for good and becomes an artifact.
+Candelabra of Tawnos|1|A|||XT: pickX untap 0 land.tapped|X, tap: Untap X lands.
+Feldon's Cane|1|A|||=T: cane 0 none|Tap, remove it: Shuffle your graveyard into your library.
+Golgothian Sylex|4|A|||1T: sylex 0 none|1, tap: Cards first printed in Antiquities leave play.
+Jalum Tome|3|A|||2T: draw 1 you;& discard 1 you|2, tap: Draw a card, then discard a card.
+Mightstone|4|A|||st 1/0 - cre.atk|Attackers get +1/+0.
+Obelisk of Undoing|1|A|||6T: bounce 0 perm.own|6, tap: Take target card of yours back to hand.
+Rakalite|6|A|||2: prevent 1 any;& back 0 self|2: Prevent the next 1 damage to any target. It returns to your hand at end of turn.
+Rocket Launcher|4|A|||w2: dmg 1 any;& doom 0 self|2: 1 damage to any target. It is destroyed at end of turn.
+Staff of Zegon|4|A|||3T: pump -2/0 cre|3, tap: Target creature gets -2/-0.
+Su-Chi|4|AC Su-Chi|4/4||on dies mana 4 none|When it dies you get 4 mana.
+Tablet of Epityr|1|A|||on artdies may 1 life 1 you.own|When your artifact is destroyed you may pay 1 to gain 1 life.
+Tawnos's Coffin|4|A|||3T: jail 0 cre;s stay|3, tap: Target creature is gone while this stays tapped.
+Urza's Chalice|1|A|||on cast may 1 life 1 you.art|Pay 1 to gain 1 life when an artifact is cast.
+Urza's Miter|3|A|||on artdies may 3 draw 1 you.own|When your artifact is destroyed you may pay 3 to draw a card.
+Weakstone|4|A|||st -1/0 - cre.atk|Attackers get -1/-0.
+Mishra's Workshop||L =Workshop|||T: mana 3 none;s workshop|Tap: Add 3, only for artifact spells.
+Urza's Mine||L =Urza|||T: mana 1 none;s urza|Tap: Add 1, or 2 with Power Plant and Tower.
+Urza's Power Plant||L =Urza|||T: mana 1 none;s urza|Tap: Add 1, or 2 with Mine and Tower.
+Urza's Tower||L =Urza|||T: mana 1 none;s urza|Tap: Add 1, or 3 with Mine and Power Plant.
+=x
+Akron Legionnaire|6WW|C Legionnaire|8/4||s akron|Your other creatures that aren't artifacts can't attack.
+Angelic Voices|2WW|E|||s voices|Your creatures get +1/+1 while all of them are white or artifacts.
+Cleanse|2WW|S|||do all destroy 0 cre.B|Destroy all black creatures.
+Clergy of the Holy Nimbus|W|C Clergy|1/1||s nimbus;v1: noreg 0 self|Always regenerates, unless they pay 1 first.
+D'Avenant Archer|2W|C Archer|1/2||T: dmg 1 cre.fight|Tap: 1 damage to target attacker or blocker.
+Divine Intervention|6WW|E|||on enter ctr 2 self;up me intervene 0|After two of your upkeeps the duel is a draw.
+Divine Offering|1W|I|||do destroy 0 art;& life M you|Destroy target artifact. Gain its cost as life.
+Enchanted Being|1WW|C Being|2/2|nodmgench||Enchanted creatures can't damage it.
+Equinox|W|E+l|||+: counter 0 spell.kill|Tap enchanted land: Counter a spell that would destroy your land.
+Glyph of Life|W|I|||do glife 0 cre.wall|Gain the damage attackers deal to target Wall this turn.
+Great Defender|W|I|||do pump 0/M cre|Target creature gets +0/+X, X its cost.
+Great Wall|2W|E|||s offW|Plainswalk doesn't work.
+Greater Realm of Preservation|1W|E|||1W: cop BR none|1W: Prevent the next damage to you from a black or red source.
+Heaven's Gate|W|I|||do pick9 tint W cre|Any creatures become white this turn.
+Holy Day|W|I|||do fog 0 none|No combat damage this turn.
+Indestructible Aura|W|I|||do gain nodmg cre|Target creature takes no damage this turn.
+Infinite Authority|WWW|E+c|||on bnb authority 0 oth.tough3|Small creatures (toughness 3 or less) that fight it are destroyed, each giving it +1/+1.
+Ivory Guardians|4WW|C Guardians|3/3|pro:R|s guardians|+1/+1 while they have a red card.
+Keepers of the Faith|1WW|C Keepers|2/3|||
+Lifeblood|2WW|E|||s lifeblood|Gain 1 life whenever they tap a Mountain.
+Moat|2WW|E|||s moat|Creatures without flying can't attack.
+Petra Sphinx|2WWW|C Sphinx|3/4||T: petra 0 player|Tap: Target player names a card. If it is their top card they take it, otherwise it is lost.
+Presence of the Master|3W|E|||on cast tax 0 oth.ench|Enchantment spells are countered.
+Rapid Fire|3W|I|||do gain first,ramp2 cre|Target creature gains first strike and rampage 2.
+Remove Enchantments|W|I|||do remench 0 none|Your enchantments, and all on your creatures and their attackers, go to your hand or are destroyed.
+Righteous Avengers|4W|C Avengers|3/1|walk:W||
+Shield Wall|1W|I|||do all pump 0/2 cre.own|Your creatures get +0/+2 this turn.
+Spiritual Sanctuary|2WW|E|||up each sanct 1|In each upkeep that player gains 1 life if they have a Plains.
+Thunder Spirit|1WW|C Spirit|2/2|fly first||
+Wall of Caltrops|1W|C Wall|2/1|def|s caltrops|Banding when it blocks beside another Wall.
+Wall of Light|2W|C Wall|1/5|def pro:B||
+Acid Rain|3U|S|||do all destroy 0 land.forest|Destroy all Forests.
+Anti-Magic Aura|2U|E+c||| a 0/0 shroudsp,noaura|Enchanted creature can't be the target of spells.
+Azure Drake|3U|C Drake|2/4|fly||
+Boomerang|UU|I|||do bounce 0 perm|Return target card to its owner's hand.
+Brine Hag|2UU|C Hag|2/2||on dies brine 0 none|When it dies, everything that damaged it is 0/2 for good.
+Devouring Deep|2U|C Deep|1/2|walk:U||
+Dream Coat|U|E+c|||h@0: recolor 0 host|0: Enchanted creature becomes the color you choose. Once each turn.
+Elder Spawn|4UUU|C Spawn|6/6|noredblk|up me elder 6|Costs an Island each upkeep, or it is lost and you take 6. Red creatures can't block it.
+Enchantment Alteration|U|I|||do alter 0 aura|Move target enchantment to another creature or land.
+Field of Dreams|U|WE|||s dreams|The top card of each library is seen each turn.
+Flash Counter|1U|I|||do counter 0 spell.inst|Counter target instant.
+Flash Flood|U|I|||do flash 0 perm.redm|Destroy target red card, or return target Mountain to hand.
+Force Spike|U|I|||do tax 1 spell|Counter target spell unless its player pays 1.
+Glyph of Delusion|U|I|||do delusion 0 cre.walled|A creature a Wall blocked stays tapped for as many turns as its power.
+In the Eye of Chaos|2U|WE|||on cast taxm 0 oth.inst|Instants are countered unless their cost is paid again.
+Invoke Prejudice|UUUU|E|||on ocast invoke 0 oth.cre|Their creature spells that share no color with your creatures are countered unless paid twice.
+Juxtapose|3U|S|||do juxtapose 0 none|You and they swap your most costly creatures, then artifacts.
+Land Equilibrium|2UU|E|||s equil|If they would have more lands than you they give one up.
+Mana Drain|UU|I|||do counter 0 spell;& later M none|Counter target spell. You get its cost as mana in your next main phase.
+Part Water|XXU|S|||do pickX gain walk:U cre|X creatures gain islandwalk this turn.
+Psychic Purge|U|S|||do dmg 1 any;s purge|1 damage to any target. If they make you discard it they lose 5 life.
+Puppet Master|UUU|E+c|||on hostdies bounce 0 oth|When enchanted creature dies it returns to its owner's hand.
+Recall|XXU|S|||do recall X none|Discard X cards and take X cards back from your graveyard.
+Remove Soul|1U|I|||do counter 0 spell.cre|Counter target creature spell.
+Reset|UU|I|||w F;do all untap 0 land.own|On their turn: Untap all your lands.
+Reverberation|2UU|I|||do reverb 0 spell|Target sorcery's damage is dealt to its own player.
+Sea Kings' Blessing|U|I|||do pick9 tint U cre|Any creatures become blue this turn.
+Silhouette|1U|I|||do gain nodmgsp cre|Spells and abilities can't damage target creature this turn.
+Spectral Cloak|UU|E+c|||s cloak|Enchanted creature can't be a target while untapped.
+Telekinesis|UU|I|||do tap 0 cre;& gain nocd same;& freeze 2 same|Tap target creature. It deals no combat damage and stays tapped two turns.
+Teleport|UUU|I|||w A;do gain unblock cre|After attacks: target creature can't be blocked.
+Undertow|2U|E|||s offU|Islandwalk doesn't work.
+Venarian Gold|XUU|E+c|||on enter gold X host|Tap enchanted creature. It sleeps for X turns.
+Wall of Vapor|3U|C Wall|0/1|def nodmgblk||Creatures it blocks can't damage it.
+Wall of Wonder|2UU|C Wall|1/5|def|2UU: pump 4/-4 self;& gain nodef self|2UU: +4/-4 and it can attack this turn.
+All Hallow's Eve|2BB|S|||do eve 0 none|In your second upkeep all creatures return from both graveyards.
+Chains of Mephistopheles|1B|E|||s chains|Extra draws first cost a discard; with no card to discard, a card is lost.
+Darkness|B|I|||do fog 0 none|No combat damage this turn.
+Demonic Torment|2B|E+c||| a 0/0 noatk,nocd|Enchanted creature can't attack or deal combat damage.
+Evil Eye of Orms-by-Gore|4B|C Eye|3/6|invis|s evileye|Only Walls can block it. Your other creatures can't attack.
+Fallen Angel|3BB|C Angel|3/3|fly|c: pump 2/1 self|Give up a creature: +2/+1 this turn.
+Ghosts of the Damned|1BB|C Ghosts|0/2||T: pump -1/0 cre|Tap: Target creature gets -1/-0.
+Giant Slug|1B|C Slug|1/1||5: slug 0 none|5: In your next upkeep it gains a landwalk you choose.
+Glyph of Doom|B|I|||do gdoom 0 cre.wall|Creatures target Wall blocks this turn are destroyed at end of combat.
+Headless Horseman|2B|C Horseman|2/2|||
+Hell Swarm|B|I|||do all pump -1/0 cre|All creatures get -1/-0 this turn.
+Hell's Caretaker|3B|C Caretaker|1/1||cuT: reanim 0 gycre|Upkeep, tap, give up a creature: Return a creature from your graveyard to play.
+Hellfire|2BBB|S|||do hellfire 0 none|Destroy all creatures that aren't black. You take 3 and 1 more for each.
+Horror of Horrors|3BB|E|||s0: regen 1 cre.B|Give up a Swamp: Regenerate target black creature.
+Imprison|B|E+c|||s imprison|When it attacks, blocks or taps, pay 1 to stop it. If you don't, Imprison is lost.
+Infernal Medusa|3BB|C Medusa|2/4||on blk doomc 0 oth;on bbl doomc 0 oth.nowall|Creatures it fights are destroyed at end of combat, except Walls that block it.
+Jovial Evil|2B|S|||do jovial 0 none|2 damage to them for each white creature they have.
+Lesser Werewolf|3B|C Lycanthrope|2/4||bB: were 0 cre.foe|B, when fighting: It gets -1/-0 and its foe -0/-1 for good.
+Mold Demon|5BB|C Demon|6/6||on enter mold 0 none|Costs two Swamps when it enters.
+Nether Void|3B|WE|||on cast tax 3 oth|Every spell is countered unless 3 more is paid.
+Quagmire|2B|E|||s offB|Swampwalk doesn't work.
+Shimian Night Stalker|3BB|C Stalker|4/4||BT: shimian 0 cre.atk|B, tap: Target attacker's damage to you is dealt to it instead.
+Syphon Soul|2B|S|||do dmg 2 opp;& life 2 you|2 damage to them; you gain 2 life.
+Takklemaggot|2BB|E+c|||up host perm 0/-1 host;on hostdies takkle 0 oth|-0/-1 each upkeep. When it dies its owner picks the next creature.
+The Abyss|3B|WE|||up each abyss 0|In each upkeep that player buries a creature that isn't an artifact.
+The Wretched|3BB|C Wretched|2/5||on eoc wretched 0 none|You take control of the creatures that blocked it.
+Touch of Darkness|B|I|||do pick9 tint B cre|Any creatures become black this turn.
+Transmutation|1B|I|||do switch 0 cre|Swap target creature's power and toughness this turn.
+Underworld Dreams|BBB|E|||on odraw dmg 1 opp.opp|1 damage to them for each card they draw.
+Walking Dead|1B|C Walking Dead|1/1||B: regen 1 self|B: Regenerate.
+Wall of Putrid Flesh|2B|C Wall|2/4|def pro:W nodmgench||Enchanted creatures can't damage it.
+Wall of Shadows|1BB|C Wall|0/1|def nodmgblk|s shadows|Creatures it blocks can't damage it. Things that only target Walls miss it.
+Wall of Tombstones|1B|C Wall|0/1|def|up me tomb 0|Upkeep: its toughness becomes 1 more than the creatures in your graveyard.
+Active Volcano|R|I|||do flash 0 perm.blui|Destroy target blue card, or return target Island to hand.
+Aerathi Berserker|2RRR|C Berserker|2/4|ramp3||Rampage 3.
+Backdraft|1R|I|||do backdraft 0 player|Half the damage a sorcery of target player dealt this turn is dealt to them.
+Beasts of Bogardan|4R|C Beasts|3/3|pro:R|s bogardan|+1/+1 while they have a white card.
+Blazing Effigy|1R|C Effigy|0/3||s effigy;on dies effigy 3 none|When it dies: 3 damage to target creature.
+Caverns of Despair|2RR|WE|||s caverns|Only two creatures can attack and two block each turn.
+Chain Lightning|R|S|||do chain 3 any|3 damage to any target. The victim may pay RR to send it on.
+Concordant Crossroads|G|WE|||st 0/0 haste cre|All creatures can attack at once.
+Crevasse|2R|E|||s offR|Mountainwalk doesn't work.
+Crimson Kobolds|0|C Kobolds|0/1|||
+Crookshank Kobolds|0|C Kobolds|0/1|||
+Disharmony|2R|I|||w A;do disharmony 0 cre.atk|Before blocks: take target attacker out of combat. It is yours this turn.
+Dwarven Song|R|I|||do pick9 tint R cre|Any creatures become red this turn.
+Feint|R|I|||do feint 0 cre.atk|Tap all blockers of target attacker. They and it deal no combat damage.
+Firestorm Phoenix|4RR|C Phoenix|3/2|fly|s phoenix|When it dies it returns to your hand and rests a turn.
+Frost Giant|3RRR|C Giant|4/4|ramp2||Rampage 2.
+Glyph of Destruction|R|I|||do pump 10/0 cre.wall.own.blk;& gain nodmg same;& doom 0 same|Your blocking Wall gets +10/+0 and takes no damage. It is destroyed at end of turn.
+Gravity Sphere|2R|WE|||st 0/0 nofly cre|No creature flies.
+Hyperion Blacksmith|1RR|C Smith|2/2||T: twiddle 0 art.opp|Tap: Tap or untap their target artifact.
+Kobold Drill Sergeant|1R|C Kobold|1/2||st 0/1 trample cre.own.kobold.other|Your other Kobolds get +0/+1 and trample.
+Kobold Overlord|1R|C Kobold|1/2|first|st 0/0 first cre.own.kobold.other|Your other Kobolds have first strike.
+Kobold Taskmaster|1R|C Kobold|1/2||st 1/0 - cre.own.kobold.other|Your other Kobolds get +1/+0.
+Kobolds of Kher Keep|0|C Kobolds|0/1|||
+Land's Edge|1RR|WE|||oj: dmg 2 player|Discard a land: 2 damage to target player. Anyone may use it.
+Mountain Yeti|2RR|C Yeti|3/3|walk:R pro:W||
+Primordial Ooze|R|C Ooze|1/1|must|up me ooze 0|Attacks each turn. Upkeep: +1/+1 for good, then pay 1 for each counter or it taps and deals that much to you.
+Quarum Trench Gnomes|3R|C Gnomes|1/1||T: gnome 0 land.plains|Tap: Target Plains gives colorless mana for good.
+Raging Bull|2R|C Bull|2/2|||
+Spinal Villain|2R|C Villain|1/2||T: destroy 0 cre.U|Tap: Destroy target blue creature.
+Storm World|R|WE|||up each rack 4|In each upkeep: 1 damage for each card that player holds below four.
+Wall of Earth|1R|C Wall|0/6|def||
+Wall of Heat|2R|C Wall|2/6|def||
+Wall of Opposition|3RR|C Wall|0/6|def|1: pump 1/0 self|1: +1/+0 this turn.
+Aisling Leprechaun|G|C Faerie|1/1||on bnb lace G oth|Creatures it fights become green for good.
+Arboria|2GG|WE|||s arboria|A player who did nothing on their last turn can't be attacked.
+Avoid Fate|G|I|||do counter 0 spell.ia.mine|Counter target instant or creature enchantment aimed at your card.
+Barbary Apes|1G|C Apes|2/2|||
+Cat Warriors|1GG|C Cat Warriors|2/2|walk:G||
+Cocoon|G|E+c.own|||on enter cocoon 0 host;up me hatch 0|Your creature sleeps three turns, then wakes with +1/+1 and flying.
+Craw Giant|3GGGG|C Giant|6/4|trample ramp2||Rampage 2.
+Deadfall|2G|E|||s offG|Forestwalk doesn't work.
+Emerald Dragonfly|1G|C Dragonfly|1/1|fly|GG: gain first self|GG: First strike this turn.
+Eureka|2GG|S|||do eureka 0 none|Players take turns putting cards from hand into play for free.
+Fire Sprites|1G|C Faeries|1/1|fly|GT: mana R none|G, tap: Add R.
+Floral Spuzzem|3G|C Spuzzem|2/2||on unb spuzzem 0 art.opp|Unblocked, it may destroy their artifact instead of dealing damage.
+Giant Turtle|1GG|C Turtle|2/4||s turtle|Can't attack two turns in a row.
+Glyph of Reincarnation|G|I|||w P;do greinc 0 cre.wall|After combat: bury what target Wall blocked, and bring back other creatures in their place.
+Hornet Cobra|1GG|C Cobra|2/1|first||
+Ichneumon Druid|1GG|C Druid|1/1||s ichneumon|4 damage to them for each instant after their first in a turn.
+Living Plane|2GG|WE|||s plane|All lands are 1/1 creatures.
+Master of the Hunt|2GG|C Master|2/2||2GG: token Wolf_of_the_Hunt none|2GG: A 1/1 Wolf with banding.
+Moss Monster|3GG|C Monster|3/6|||
+Pixie Queen|2GG|C Faerie|1/1|fly|GGGT: gain fly cre|GGG, tap: Target creature flies this turn.
+Rabid Wombat|2GG|C Wombat|0/1|vigil|s wombat|+2/+2 for each enchantment on it.
+Reincarnation|1GG|I|||do reinc 0 cre|If target creature dies this turn, another returns from its owner's graveyard.
+Revelation|G|WE|||s revelation|Both hands are seen each turn.
+Rust|G|I|||do counter 0 abil.art|Counter target artifact ability.
+Shelkin Brownie|1G|C Ouphe|1/1||T: gain noband cre|Tap: Target creature loses banding this turn.
+Storm Seeker|3G|I|||do dmg K player|Damage to target player equal to the cards in their hand.
+Subdue|G|I|||do gain nocd cre;& pump 0/M same|Target creature deals no combat damage and gets +0/+X, X its cost.
+Sylvan Paradise|G|I|||do pick9 tint G cre|Any creatures become green this turn.
+Typhoon|2G|S|||do typhoon 0 none|1 damage to them for each of their Islands.
+Willow Satyr|2GG|C Satyr|1/1||T: steal 2 cre.leg;s stay|Tap: Control target legend while this stays tapped.
+Wolverine Pack|2GG|C Wolverines|2/4|ramp2||Rampage 2.
+Wood Elemental|3G|C Elemental|0/0||on enter woodel 0 none|Give up untapped Forests as it enters; it is as big as their number.
+Adun Oakenshield|BRG|GC Legend|1/2||BRGT: raise 0 gycre|BRG, tap: Take a creature back from your graveyard.
+Angus Mackenzie|GWU|GC Legend|2/2||bGWUT: fog 0 none|GWU, tap: No combat damage this turn.
+Arcades Sabboth|2GGWWUU|GC Elder Dragon|7/7|fly|up me pay GWU sacself 0;st 0/2 - cre.own.untapped;W: pump 0/1 self|Costs GWU each upkeep. Your untapped creatures get +0/+2. W: +0/+1.
+Axelrod Gunnarson|4BBRR|GC Giant|5/5|trample|on credies axelrod 0 oth|When a creature it damaged dies, you gain 1 life and they take 1.
+Ayesha Tanaka|WWUU|GC Legend|2/2|band|T: tax 1 abil.art|Banding. Tap: Counter target artifact ability unless its player pays 1.
+Barktooth Warbeard|4BRR|GC Legend|6/5|||
+Bartel Runeaxe|3BRG|GC Giant|6/5|vigil noaura||Can't be enchanted.
+Boris Devilboon|3BR|GC Legend|2/2||2BRT: token Minor_Demon none|2BR, tap: A 1/1 Minor Demon.
+Chromium|2WWUUBB|GC Elder Dragon|7/7|fly ramp2|up me pay WUB sacself 0|Rampage 2. Costs WUB each upkeep.
+Dakkon Blackblade|2WUUB|GC Legend|0/0||s dakkon|As big as the number of your lands.
+Gabriel Angelfire|3GGWW|GC Angel|4/4||up me gabriel 0|Upkeep: it gains flying, first strike, trample or rampage 3 until your next.
+Gosta Dirk|3WWUU|GC Legend|4/4|first|s offU|Islandwalk doesn't work.
+Gwendlyn Di Corci|UBBR|GC Legend|3/5||tT: discardr 1 player|Tap, your turn: Target player discards a random card.
+Halfdane|1WUB|GC Legend|3/3||up me halfdane 0|Upkeep: it becomes as big as another creature.
+Hazezon Tamar|4RGW|GC Legend|2/4||on enter hazezon 1 none;on leaves hazezon 0 none|In your next upkeep: a 1/1 Sand Warrior for each of your lands, until Hazezon leaves.
+Hunding Gjornersen|3WUU|GC Legend|5/4|ramp1||Rampage 1.
+Jacques le Vert|1RGW|GC Legend|3/2||st 0/2 - cre.own.G|Your green creatures get +0/+2.
+Jasmine Boreal|3GW|GC Legend|4/5|||
+Jedit Ojanen|4WWU|GC Cat Warrior|5/5|||
+Jerrard of the Closed Fist|3RGG|GC Legend|6/5|||
+Johan|3RGW|GC Legend|5/4||s johan|If Johan stays home untapped, your attackers don't tap.
+Kasimir the Lone Wolf|4WU|GC Legend|5/3|||
+Kei Takahashi|2GW|GC Legend|2/2||T: prevent 2 cre|Tap: Prevent the next 2 damage to target creature.
+Lady Caleria|3GGWW|GC Legend|3/6||T: dmg 3 cre.fight|Tap: 3 damage to target attacker or blocker.
+Lady Evangela|WUB|GC Legend|1/2||WBT: gain nocd cre|WB, tap: Target creature deals no combat damage.
+Lady Orca|5BR|GC Demon|7/4|||
+Livonya Silone|2RRGG|GC Legend|4/4|first legwalk||Can't be blocked if they have a legendary land.
+Lord Magnus|3GWW|GC Legend|4/3|first|s offW;s offG|Plainswalk and forestwalk don't work.
+Marhault Elsdragon|3RRG|GC Legend|4/6|ramp1||Rampage 1.
+Nebuchadnezzar|3UB|GC Legend|3/3||tXT: nebu X none|X, tap: Name a card, see X random cards of their hand; those of that name are discarded.
+Nicol Bolas|2UUBBRR|GC Elder Dragon|7/7|fly|up me pay UBR sacself 0;on hitp discard 99 oth|Costs UBR each upkeep. A player it damages discards their hand.
+Palladia-Mors|2RRGGWW|GC Elder Dragon|7/7|fly trample|up me pay RGW sacself 0|Costs RGW each upkeep.
+Pavel Maliki|4BR|GC Legend|5/3||BR: pump 1/0 self|BR: +1/+0 this turn.
+Princess Lucrezia|3UUB|GC Legend|5/4||T: mana U none|Tap: Add U.
+Ragnar|GWU|GC Legend|2/2||GWUT: regen 1 cre|GWU, tap: Regenerate target creature.
+Ramirez DePietro|3UBB|GC Legend|4/3|first||
+Ramses Overdark|2UUBB|GC Legend|4/3||T: destroy 0 cre.enchd|Tap: Destroy target enchanted creature.
+Rasputin Dreamweaver|4WU|GC Legend|4/1||on enter ctr 7 self;s charge;-: mana 1 none;-: prevent 1 self;up me rasp 0|Enters with seven dreams. Remove one: Add 1, or prevent 1 damage to it. Gains one back if it began untapped.
+Riven Turnbull|5UB|GC Legend|5/7||T: mana B none|Tap: Add B.
+Rohgahh of Kher Keep|2BBRR|GC Legend|5/5||up me rohgahh 0;st 2/2 - cre.own.keep|Kobolds of Kher Keep get +2/+2. Costs RRR each upkeep, or they take it and the Kobolds.
+Rubinia Soulsinger|2GWU|GC Faerie|2/3||T: steal 2 cre;s stay|Tap: Control target creature while this stays tapped.
+Sir Shandlar of Eberyn|4GW|GC Legend|4/7|||
+Sivitri Scarzam|5UB|GC Legend|6/4|||
+Sol'kanar the Swamp King|2UBR|GC Demon|5/5|walk:B|on cast life 1 you.B|Gain 1 life whenever a black spell is cast.
+Stangg|4RG|GC Legend|3/4||on enter stangg 0 none;s twin|Comes with a 3/4 twin. When one goes, both do.
+Sunastian Falconer|3RG|GC Legend|4/4||T: mana 2 none|Tap: Add 2.
+Tetsuo Umezawa|UBR|GC Legend|3/3|noaura|UBBRT: destroy 0 cre.tb|UBBR, tap: Destroy target tapped or blocking creature. Can't be enchanted.
+The Lady of the Mountain|4RG|GC Legend|5/5|||
+Tobias Andrion|3WU|GC Legend|4/4|||
+Tor Wauki|2BBR|GC Legend|3/3||T: dmg 2 cre.fight|Tap: 2 damage to target attacker or blocker.
+Torsten Von Ursus|3GGW|GC Legend|5/5|||
+Tuknir Deathlock|RRGG|GC Legend|2/2|fly|RGT: pump 2/2 cre|RG, tap: Target creature gets +2/+2.
+Ur-Drago|3UUBB|GC Elemental|4/4|first|s offB|Swampwalk doesn't work.
+Vaevictis Asmadi|2BBRRGG|GC Elder Dragon|7/7|fly|up me pay BRG sacself 0;B: pump 1/0 self;R: pump 1/0 self;G: pump 1/0 self|Costs BRG each upkeep. B, R or G: +1/+0.
+Xira Arien|BRG|GC Legend|1/2|fly|BRGT: draw 1 player|BRG, tap: Target player draws a card.
+Al-abara's Carpet|5|A|||5T: carpet 0 none|5, tap: Attackers without flying deal no damage to you this turn.
+Alchor's Tomb|4|A|||2T: recolor 0 perm.own|2, tap: Your card becomes the color you choose for good.
+Arena of the Ancients|3|A|||on enter all tap 0 cre.leg;s ancients|Legends are tapped and don't untap.
+Bronze Horse|7|AC Horse|4/4|trample|s bhorse|Spells can't damage it while you have another creature.
+Forethought Amulet|5|A|||up me pay 3 sacself 0;s foret|Spells deal at most 2 damage to you. Costs 3 each upkeep.
+Gauntlets of Chaos|5|A|||5!: chaos 0 perm.opp|5, give it up: Swap one of your cards for one of theirs of the same kind.
+Horn of Deafening|4|A|||2T: gain nocd cre|2, tap: Target creature deals no combat damage.
+Knowledge Vault|4|A|||2T: vault 0 none;0: vaultget 0 self|2, tap: Lay your top card here. 0: Discard your hand and take all of them; the Vault is lost.
+Kry Shield|2|A|||2T: gain nodeal cre.own;& pump 0/M same|2, tap: Your creature deals no damage and gets +0/+X, X its cost.
+Life Chisel|4|A|||cu: life H you|Upkeep, give up a creature: Gain its toughness as life.
+Life Matrix|4|A|||u4T: matrix 0 cre|Upkeep, 4, tap: Target creature can regenerate once, whenever you like.
+Mana Matrix|6|A|||s matrix|Your instants and enchantments cost 2 less.
+Marble Priest|5|AC Priest|3/3|nodmgwall|s wallure|All Walls must block it, and can't damage it.
+Mirror Universe|6|A|||u!T: mirror 0 none|Upkeep, tap, give it up: Swap life totals.
+North Star|4|A|||4T: north 0 none|4, tap: Pay for your next spell with mana of any color.
+Nova Pentacle|4|A|||3T: cop *p none|3, tap: The next damage to you hits a creature they choose.
+Planar Gate|6|A|||s gate|Your creature spells cost 2 less.
+Relic Barrier|2|A|||T: tap 0 art.untapped|Tap: Tap target artifact.
+Ring of Immortals|5|A|||3T: counter 0 spell.ia.mine|3, tap: Counter an instant or creature enchantment aimed at your card.
+Sentinel|4|AC Sentinel|1/1||0: sentinel 0 cre.foe|0: Its toughness becomes 1 more than its foe's power, for good.
+Serpent Generator|6|A|||4T: token Snake none|4, tap: A 1/1 poisonous Snake.
+Sword of the Ages|6|A||entap|=T: sword 0 any|Tap, remove it and any of your creatures: Their total power as damage to any target.
+Triassic Egg|4|A|||3T: ctr 1 self;#!: egg 0 none|3, tap: Warm it. Warmed twice, give it up: Put a creature from your hand or graveyard into play.
+Voodoo Doll|6|A|||up me ctr 1 self;on myend voodoo 0 none;T: dmg N any;s voodoo|One more pin each upkeep. Tap, 2 for each pin: That much damage to any target. Untapped at your end, it hits you.
+Adventurers' Guildhouse||L =Band|||st 0/0 band cre.own.leg.G|Your green legends have banding.
+Cathedral of Serra||L =Band|||st 0/0 band cre.own.leg.W|Your white legends have banding.
+Hammerheim||GL =Legend|||T: mana R none;T: gain nowalk cre|Tap: Add R, or target creature loses landwalk this turn.
+Karakas||GL =Legend|||T: mana W none;T: bounce 0 cre.leg|Tap: Add W, or return target legend to its owner's hand.
+Mountain Stronghold||L =Band|||st 0/0 band cre.own.leg.R|Your red legends have banding.
+Pendelhaven||GL =Legend|||T: mana G none;T: pump 1/2 cre.one|Tap: Add G, or target 1/1 creature gets +1/+2.
+Seafarer's Quay||L =Band|||st 0/0 band cre.own.leg.U|Your blue legends have banding.
+The Tabernacle at Pendrell Vale||GL =Legend|||s tabernacle|Every creature is destroyed in its upkeep unless 1 is paid.
+Tolaria||GL =Legend|||T: mana U none;%UT: gain noband cre|Tap: Add U. Tap, in an upkeep: Target creature loses banding.
+Unholy Citadel||L =Band|||st 0/0 band cre.own.leg.B|Your black legends have banding.
+Urborg||GL =Legend|||T: mana B none;T: gain nofirst cre;T: gain nowalk cre|Tap: Add B, or target creature loses first strike or landwalk.
+Blood of the Martyr|WWW|I|||do martyr 0 none|This turn you may take the damage your creatures would take.
+Cleansing|WWW|S|||do cleansing 0 none|Each land is destroyed unless its controller pays 1 life.
+Dust to Dust|1WW|S|||do pick2 exile 0 art|Remove two artifacts from the duel.
+Exorcist|WW|C Cleric|1/1||1WT: destroy 0 cre.B|1W, tap: Destroy target black creature.
+Fasting|W|E|||up me fasting 0;s fastingt|You may skip your draw to gain 2 life. Lost when you draw, or after five turns.
+Festival|W|I|||w U;do festival 0 none|In their upkeep: no attacks this turn.
+Fire and Brimstone|3WW|I|||do dmg 4 player.attd;& dmg 4 you|4 damage to a player who attacked this turn, and 4 to you.
+Holy Light|2W|I|||do all pump -1/-1 cre.noW|Creatures that aren't white get -1/-1 this turn.
+Knights of Thorn|3W|C Knights|2/2|pro:R band||Banding.
+Martyr's Cry|WW|S|||do cry 0 none|Remove all white creatures. Their controllers draw a card for each.
+Miracle Worker|W|C Cleric|1/1||T: destroy 0 aura.onown|Tap: Destroy target enchantment on your creature.
+Preacher|1WW|C Cleric|1/1||T: preacher 0 none;s stay|Tap: Control a creature they choose while this stays tapped.
+Squire|1W|C Squire|1/2|||
+Tivadar's Crusade|1WW|S|||do all destroy 0 cre.goblin|Destroy all Goblins.
+Witch Hunter|2WW|C Witch Hunter|1/1||T: dmg 1 player;1WWT: bounce 0 cre.opp|Tap: 1 damage to target player. 1WW, tap: Return their creature to hand.
+Amnesia|3UUU|S|||do amnesia 0 player|Target player discards every card that isn't a land.
+Dance of Many|UU|E|||on enter dance 0 none;s twin;up me pay UU sacself 0|A copy of target creature. When one goes, both do. Costs UU each upkeep.
+Deep Water|UU|E|||U: deepwater 0 none|U: Your lands all make U this turn.
+Drowned|1U|C Zombies|1/1||B: regen 1 self|B: Regenerate.
+Electric Eel|U|C Eel|1/1||on enter dmg 1 you;RR: pump 2/0 self;& dmg 1 you|1 damage to you when it enters. RR: +2/+0 and 1 damage to you.
+Giant Shark|5U|C Shark|4/4||s island;on bnb pump 2/0 self.dmgd;& gain trample self|Against a wounded creature: +2/+0 and trample. Needs Islands.
+Mana Vortex|1UU|E|||on enter sacland 1 none;up each sacland 0;s vortex|Costs a land. In each upkeep that player gives up a land. Lost when none are left.
+Merfolk Assassin|UU|C Merfolk|1/2||T: destroy 0 cre.islw|Tap: Destroy target creature with islandwalk.
+Psychic Allergy|3UU|E|||on enter allergy 0 none;up opp allergy 0;up me allerkeep 0|Choose a color. In their upkeep: 1 damage for each of their cards of that color. Costs two Islands each upkeep.
+Riptide|U|I|||do all tap 0 cre.U|Tap all blue creatures.
+Tangle Kelp|U|E+c|||on enter tap 0 host;s kelp|Tap enchanted creature. It doesn't untap after a turn it attacked.
+Water Wurm|U|C Wurm|1/1||s waterwurm|+0/+1 while they have an Island.
+Banshee|2BB|C Banshee|0/1||XT: banshee X any|X, tap: Half X damage to any target, the other half to you.
+Bog Rats|B|C Rats|1/1|nowallblk||Can't be blocked by Walls.
+Curse Artifact|2BB|E+a|||up host cursea 2|In its upkeep they give up the artifact or take 2.
+Eater of the Dead|4B|C Eater|3/4||0: eater 0 gxa.cre|0: If tapped, remove a creature card from a graveyard and untap it.
+Frankenstein's Monster|XBB|C Monster|0/1||on enter frank X none|Made of X creature cards of your graveyard: each gives +2/+0, +1/+1 or +0/+2.
+Grave Robbers|1BB|C Robbers|1/1||BT: exile 0 gxa.art;& life 2 you|B, tap: Remove an artifact card from a graveyard. Gain 2 life.
+Inquisition|2B|S|||do inquis 0 player|See target player's hand. 1 damage to them for each white card.
+Nameless Race|3B|C Nameless|0/0|trample|on enter nameless 0 none|Pay life, up to the white cards they have in play and graveyard. It is that big.
+Season of the Witch|BBB|E|||up me season 0;s seasont|Untapped creatures that could attack and didn't are destroyed. Costs 2 life each upkeep.
+The Fallen|1BBB|C Fallen|2/3||up me fallen 0|Once it has damaged them, 1 more damage each of your upkeeps.
+Worms of the Earth|2BBB|E|||s wormst;up each worms 0|No lands can be played. In an upkeep a player may give up two lands or take 5 to end it.
+Blood Moon|2R|E|||s moon|All special lands are Mountains.
+Eternal Flame|2RR|S|||do flame 0 none|1 damage to them for each of your Mountains, and half of it to you.
+Fire Drake|1RR|C Drake|1/2|fly|@R: pump 1/0 self|R: +1/+0 this turn. Once each turn.
+Goblin Caves|1RR|E+l|||s caves|On a basic Mountain: Goblins get +0/+2.
+Goblin Digging Team|R|C Goblins|1/1||!T: destroy 0 cre.wall|Tap, give it up: Destroy target Wall.
+Goblin Hero|2R|C Goblin|2/2|||
+Goblin Shrine|1RR|E+l|||s shrine;on leaves all dmg 1 cre.goblin|On a basic Mountain: Goblins get +1/+0. When it goes, each Goblin takes 1.
+Goblin Wizard|2RR|C Goblin Wizard|1/1||T: gobdrop 0 none;R: gain pro:W cre.goblin|Tap: Put a Goblin from your hand into play. R: A Goblin gains protection from white.
+Goblins of the Flarg|R|C Goblins|1/1|walk:R|s flarg|Lost if you have a Dwarf.
+Orc General|2R|C Orc|2/2||gT: all pump 1/1 cre.orc.other|Tap, give up an Orc or Goblin: Other Orcs get +1/+1.
+Elves of Deep Shadow|G|C Elves|1/1||T: mana B none;on mana dmg 1 you|Tap: Add B. 1 damage to you.
+Gaea's Touch|GG|E|||m@0: touch 0 none;!: mana GG none|Once each turn put a Forest from your hand into play. Give it up: Add GG.
+Hidden Path|2GGGG|E|||st 0/0 walk:G cre.G|Green creatures have forestwalk.
+Lurker|2G|C Lurker|2/3||s lurker|Spells can't target it unless it fought this turn.
+Niall Silvain|GGG|C Faerie|2/2||GGGGT: regen 1 cre|GGGG, tap: Regenerate target creature.
+People of the Woods|GG|C People|1/0||s people|Its toughness is the number of your Forests.
+Savaen Elves|G|C Elves|1/1||GGT: destroy 0 aura.onland|GG, tap: Destroy target enchantment on a land.
+Scarwood Bandits|2GG|C Bandits|2/2|walk:G|2GT: bandits 0 art.opp|2G, tap: Unless they pay 2, control target artifact while this lives.
+Scarwood Hag|1G|C Hag|1/1||GGGGT: gain walk:G cre;T: gain nowalk cre|GGGG, tap: Target creature gains forestwalk. Tap: It loses landwalk.
+Scavenger Folk|G|C Scavengers|1/1||G!T: destroy 0 art|G, tap, give it up: Destroy target artifact.
+Spitting Slug|1GG|C Slug|2/4||on bnb spit 0 oth|When it fights, pay 1G for first strike; otherwise its foe has it.
+Tracker|2G|C Tracker|2/2||GGT: fight 0 cre.other|GG, tap: It and target creature damage each other.
+Whippoorwill|G|C Whippoorwill|1/1||GGT: noreg 0 cre|GG, tap: Target creature can't regenerate this turn.
+Wormwood Treefolk|3GG|C Treefolk|4/4||GG: gain walk:G self;& dmg 2 you;BB: gain walk:B self;& dmg 2 you|GG: Forestwalk. BB: Swampwalk. Each deals 2 damage to you.
+Marsh Goblins|BR|C Goblins|1/1|walk:B||
+Scarwood Goblins|RG|C Goblins|2/2|||
+Dark Heart of the Wood|BG|E|||f0: life 3 you|Give up a Forest: Gain 3 life.
+Barl's Cage|4|A|||3: freeze 1 cre|3: Target creature doesn't untap next turn.
+Bone Flute|3|A|||2T: all pump -1/0 cre|2, tap: All creatures get -1/-0.
+Book of Rass|6|A|||2l2: draw 1 you|2 and 2 life: Draw a card.
+Coal Golem|5|AC Golem|3/3||3!: mana RRR none|3, give it up: Add RRR.
+Dark Sphere|0|A|||!T: cop *h none|Tap, give it up: Half of the next damage to you is prevented.
+Fountain of Youth|0|A|||2T: life 1 you|2, tap: Gain 1 life.
+Living Armor|4|A|||!T: perm 0/M cre|Tap, give it up: Target creature gets +0/+X for good, X its cost.
+Necropolis|5|AC Wall|0/1|def|e0: perm 0/S self|Remove a creature card from your graveyard: +0/+X for good, X its cost.
+Reflecting Mirror|4|A|||XT: mirrorr X spell|X, tap: A spell aimed at you hits them instead. X is twice its cost.
+Runesword|6|A|||3T: rune 0 cre.atk|3, tap: Attacker gets +2/+0; what it kills is removed. If it dies the Runesword does too.
+Scarecrow|5|AC Scarecrow|2/2||6T: scare 0 none|6, tap: Flying creatures deal no damage to you this turn.
+Skull of Orm|3|A|||5T: raise 0 gx.ench|5, tap: Take an enchantment back from your graveyard.
+Standing Stones|3|A|||1Tl1: mana any none|1, tap, 1 life: Add any color.
+Stone Calendar|5|A|||s calendar|Your spells cost 1 less.
+Tormod's Crypt|0|A|||!T: crypt 0 player|Tap, give it up: Remove target player's graveyard.
+Tower of Coireall|2|A|||T: gain nowallblk cre|Tap: Walls can't block target creature this turn.
+Wand of Ith|4|A|||t3T: wandith 0 player|3, tap: A random card of target player's hand is lost unless they pay its cost in life.
+War Barge|4|A|||3: gain walk:U cre;& barge 0 same|3: Target creature gains islandwalk. If the Barge goes this turn, so does it.
+City of Shadows||L =City|||zT: ctr 1 self;T: manac C none|Tap, remove your creature: Store 1. Tap: Add all that is stored.
+Maze of Ith||L =Maze|||T: untap 0 cre.atk;& gain nocd,nocdt same|Tap: Untap target attacker. It deals and takes no combat damage.
+Safe Haven||L =Haven|||2T: jail 0 cre.own;up me haven 0|2, tap: Hide your creature. In your upkeep you may give this up to bring all back.
+Sorrow's Path||L =Path|||T: sorrow 0 none;on tap dmg 2 you;& all dmg 2 cre.own|Tap: Swap two blockers. 2 damage to you and each of your creatures.
+Aswan Jaguar|1GG|C Jaguar|2/2||on enter jaguar 0 none;GGT: jagbury 0 cre;s jag|Picks a random kind of creature from their deck. GG, tap: Bury one of that kind.
+Call from the Grave|2B|S|||do callgrave 0 none|A random creature from a random graveyard is yours. You take its cost as damage.
+Faerie Dragon|2GG|C Dragon|1/3|fly|1GG: random 1 none|1GG: Something random happens.
+Goblin Polka Band|RR|C Goblins|1/1||2T: polka 0 none|2, tap, R for each: Tap random creatures. Goblins keep dancing a turn longer.
+Necropolis of Azar|2BB|E|||on credies ctr 1 self.noB;-5: azar 0 none|A husk for each creature that dies and isn't black. 5 and a husk: A Spawn of random size with swampwalk.
+Orcish Catapult|XRR|I|||do catapult X none|X counters of -0/-1 fall on random creatures.
+Power Struggle|2UUU|E|||up each struggle 0|In each upkeep a random card of that player is swapped with one of the other's.
+Prismatic Dragon|2WW|C Dragon|2/3|fly|up me prism 0;2: prism 0 none|Turns a random color each upkeep, or for 2.
+Rainbow Knights|WW|C Knights|2/1||on enter knights 0 none;1: gain first self;WW: kpump 0 none|Protection from a random color. 1: First strike. WW: +0/+0, +1/+0 or +2/+0 at random.
+Whimsy|XUU|S|||do random X none|X random things happen.
+Pandora's Box|5|A|||3T: pandora 0 none|3, tap: A random creature of both decks. Each player flips a coin for a copy.
+Gem Bazaar||L =Gem|||s gem|Tap: Add the color it shows. Then it shows a random one.
+Arena||L =Arena|||3T: arena 0 cre.own|3, tap: Your creature fights one they choose. Both are tapped.
+Sewers of Estark|2BB|I|||do sewers 0 cre.fight|An attacker can't be blocked; a blocker's fight deals no damage.
+Windseeker Centaur|1RR|C Centaur|2/2|vigil||
+Giant Badger|1GG|C Badger|2/2||on blk pump 2/2 self|+2/+2 when it blocks.
+Mana Crypt|0|A|||T: mana 2 none;up me mcrypt 3|Tap: Add 2. Upkeep: flip a coin; tails, you take 3.
+Nalathni Dragon|2RR|C Dragon|1/1|fly band|R: whelp 1/0 self|Banding. R: +1/+0. The fourth time in a turn it is lost.
+# made by cards, never owned
+Wasp||AC Wasp|1/1|fly token||
+Tetravite||AC Tetravite|1/1|fly token noaura||
+Djinn of the Bottle||AC Djinn|5/5|fly token||
+Snake||AC Snake|1/1|token|on hitp poison 1 oth|Damage to a player also gives a poison counter.
+Sand Warrior||C Sand Warrior|1/1|token||
+Rukh||C Bird|4/4|fly token||
+Wolf of the Hunt||C Wolf|1/1|token band||Banding.
+Minor Demon||C Demon|1/1|token||
+Stangg Twin||GC Legend|3/4|token|s twin|When one twin goes, both do.
+Spawn of Azar||C Spawn|1/1|token walk:B||
+Copy||C Copy|0/1|token||

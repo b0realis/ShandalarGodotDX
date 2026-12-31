@@ -1,0 +1,6 @@
+build/
+src/gen.h
+*.sav
+decks/
+art.bin
+src/gen_cards.h
