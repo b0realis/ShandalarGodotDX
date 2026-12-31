@@ -58,9 +58,15 @@ The rules follow the 1997 game: there is mana burn, and you may draw a new hand 
 
 ## Pictures
 
-The game comes without card pictures: they belong to their artists. Every card then shows its color and its first letter. If you have your own pictures as `card_name.jpg` files, make the picture file yourself and put it next to the game:
+The game comes without card pictures: they belong to their artists. Until you add them, every card shows its color and its first letter.
 
-    python3 tools/art.py FOLDER_OF_PICTURES art.bin
+To get them, run this once on a computer with Python 3 and Pillow (`python3 -m pip install pillow`), in the folder of the game:
+
+    python3 get_pictures.py
+
+It downloads the 897 pictures from [Scryfall](https://scryfall.com) (about 90 MB, a few minutes) and makes `art.bin` (6 MB) next to the game. For the Miyoo you can run it right in `App/ShandalarGodotDX` on the memory card, or run it on the computer and copy `art.bin` there. The folder `pictures` is only needed while it works; delete it afterwards.
+
+If you already have the pictures as `card_name.jpg` files and the source of the game, nothing is downloaded: `python3 package/get_pictures.py --from FOLDER`.
 
 ## Build it
 
@@ -81,6 +87,7 @@ The PC version is `build/pc/shandalargodot-dx`, the Miyoo folder is `build/miyoo
 | `src/table.c`, `src/deck.c`, `src/world.c`, `src/main.c` | Duel, Deck Builder, Shandalar, title |
 | `src/ui.c` | Pixels, letters, windows |
 | `src/plat_*.c` | One small file for each machine: see [docs/PORTING.md](docs/PORTING.md) |
+| `package/get_pictures.py` | Downloads the card pictures |
 | `tools/title.py` | Draws the title picture and the icon |
 
 The checks:
