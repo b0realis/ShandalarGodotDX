@@ -14,6 +14,12 @@ void rect(int x,int y,int w,int h,uint32_t c); void frame(int x,int y,int w,int 
 int text(int x,int y,const char*s,uint32_t c); int texth(int x,int y,const char*s,uint32_t c); int textn(int x,int y,int w,const char*s,uint32_t c);
 int wrap(int x,int y,int w,int maxy,const char*s,uint32_t c); void center(int y,const char*s,uint32_t c); void centerh(int y,const char*s,uint32_t c);
 void sprite(int x,int y,const char*const*rows,const uint32_t*pal,bool flip);
+int textb(int x,int y,const char*s,uint32_t c); int headw(const char*s);    /* the plain bold letters; how wide texth is */
+enum{P_TOWN,P_VILLAGE,P_CASTLE_W,P_CASTLE_U,P_CASTLE_B,P_CASTLE_R,P_CASTLE_G};   /* the order of tools/look.py */
+void stone(int x,int y,int w,int h,uint32_t c,int up);      /* speckled stone, up: raised 1, sunk -1, flat 0 */
+void mat(int x,int y,int w,int h,int sign,uint32_t c);      /* stone with the mana sign 0-4 pressed in, -1: all five */
+int spr_w(int id); int spr_h(int id); void blit(int id,int x,int y,bool flip); void title_bar(const char*s); void bullseye(int x,int y); void swirl(int x,int y);
+extern const uint32_t MATC[5]; uint32_t lum(uint32_t c,int percent);
 void pip(int x,int y,char c); int cost_draw(int right,int y,const char*c); void wood(void);
 void art_load(const char*path); void art(int def,int x,int y,bool big,int dim);
 void tile(int def,int x,int y); void card(int def,int x,int y,int h,const char*pt);
@@ -26,6 +32,7 @@ int grid(const char*title,const int*defs,int n,bool optional);
 uint32_t frame_col(int def);
 extern void(*quitting)(void);                /* called when the window closes or the console switches off */
 extern bool opt_big; extern char home[256];
+extern int foe_color;                       /* the sign on the next foe's table; -1: the main color of the deck */
 bool duel_screen(const int*me,int nme,const int*op,int nop,int lme,int lop,const char*foe,int skill);   /* true: won */
 /* a deck and a collection: how many of each card */
 typedef struct{uint8_t n[MAXDEF];}Pile;

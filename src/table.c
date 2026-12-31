@@ -6,7 +6,7 @@
 typedef struct{int16_t id,x,y,w,h;uint8_t row,n;bool tight;}Spot;
 enum{R_HAND,R_MYLAND,R_MYCRE,R_OPCRE,R_OPLAND};
 static Spot sp[260];static int ns,cur=-1;static List*legal;static char msg[96];static bool fast,concede;
-static List picked;static int note_t;
+static List picked;static int note_t,mc[2],aim_src=-1;
 static bool has(List*l,int i){for(int k=0;k<l->n;k++)if(l->c[k]==i)return true;return false;}
 static int tw(void){return opt_big?182:SW;}
 static bool plain(int i){for(int k=0;k<G.bf.n;k++)if(G.c[G.bf.c[k]].host==i)return false;return true;}
@@ -30,10 +30,10 @@ static void lay(void){
 	if(cur<0){int b=99999;for(int k=0;k<ns;k++){int d=(sp[k].row!=wr)*2000+(sp[k].x>wx?sp[k].x-wx:wx-sp[k].x);if(d<b){b=d;cur=k;}}}
 }
 static void bar(int p,int y,uint32_t col){
-	char b[64];int w=tw();rect(0,y,w,13,col);snprintf(b,64,"%d",G.life[p]);
+	char b[64];int w=tw();(void)col;stone(0,y,w,13,MATC[mc[p]],1);snprintf(b,64,"%d",G.life[p]);
 	static const char*h=".x.x.xxxxxxxxxx.xxx...x..";for(int j=0;j<5;j++)for(int i=0;i<5;i++)if(h[j*5+i]=='x')scr[(y+4+j)*SW+4+i]=C_RED;
-	int x=texth(12,y,b,C_INK)+5;x=textn(x,y+2,opt_big?54:120,p?G.name[1]:"You",G.turn==p?C_GOLD:C_INK)+6;
-	snprintf(b,64,opt_big?"H%d L%d G%d":"Hand %d  Lib %d  Grave %d",G.hand[p].n,G.lib[p].n,G.gy[p].n);x=text(x,y+2,b,C_DIM);
+	int x=texth(12,y+1,b,0xffe840)+5;x=textn(x,y+2,opt_big?54:120,p?G.name[1]:"You",G.turn==p?0xffe840:0xffffff)+6;
+	snprintf(b,64,opt_big?"H%d L%d G%d":"Hand %d  Lib %d  Grave %d",G.hand[p].n,G.lib[p].n,G.gy[p].n);x=text(x,y+2,b,0xe8e0d0);
 	if(G.poison[p]){snprintf(b,64,opt_big?" P%d":"  Poison %d",G.poison[p]);text(x,y+2,b,C_GREEN);}
 	int q=w-9;for(int c=5;c>=0;c--)for(int k=0;k<G.pool[p][c]&&k<8;k++){pip(q,y+3,c<5?"WUBRG"[c]:'1');q-=8;}
 }
@@ -50,9 +50,10 @@ static void draw_spot(int k,bool dimmed){
 		for(int j=0;j<30;j++)for(int i=0;i<44;i++)scr[(200+j)*SW+i]=save[j][i];
 		for(int j=0;j<18;j++)for(int i=0;i<26;i++)if(x+1+i<SW)scr[(y+1+j)*SW+x+1+i]=cut[j][i];}
 	char b[16];
+	if(on&&c->types&T_C&&c->sick&&!c->tapped&&s->w==44)swirl(x+6,y+3);
 	if(on&&c->types&T_C){snprintf(b,16,"%d/%d",c->p,c->t-c->dmg);int w=(int)strlen(b)*6+2,q=s->tight?x+1:x+s->w-w-1;rect(q,y+s->h-11,w,10,0x180e14);text(q+1,y+s->h-11,b,c->dmg?C_RED:c->sick&&c->ctl==G.turn?C_DIM:0xffffff);}
 	if(s->n>1){snprintf(b,16,"%d",s->n);int w=(int)strlen(b)*6+2;rect(x+s->w-w,y+s->h-10,w,10,0x180e14);text(x+s->w-w+1,y+s->h-10,b,C_GOLD);}
-	if(on&&c->tapped){int q=s->w==44?y+1:y+s->h-9;rect(x+1,q,8,8,0x180e14);text(x+2,q-1,"T",C_GOLD);}
+	if(on&&c->tapped){int q=s->w==44?y+1:y+s->h-10;static const uint8_t t[9]={0x38,0x44,0x82,0x82,0x80,0x95,0x4e,0x3c,0x08};rect(x+1,q,9,9,0x180e14);for(int j=0;j<9;j++)for(int i=0;i<8;i++)if(t[j]>>i&1)rect(x+1+i,q+j,1,1,C_GOLD);}
 	int au=0;if(on)for(int q=0;q<G.bf.n;q++)if(G.c[G.bf.c[q]].host==s->id){rect(x+11+au*6,y+2,5,5,0x0c0a0e);rect(x+12+au*6,y+3,3,3,G.c[G.bf.c[q]].ctl==c->ctl?C_GREEN:C_RED);au++;}
 	if(on&&c->regen){rect(x+s->w-8,y+2,6,6,C_BG);rect(x+s->w-7,y+3,4,4,0x80e0ff);}
 	if(on&&c->ctr>0){rect(x+s->w-8,y+9,6,6,C_BG);rect(x+s->w-7,y+10,4,4,C_GOLD);}
@@ -60,17 +61,21 @@ static void draw_spot(int k,bool dimmed){
 	if(dimmed)for(int j=0;j<s->h;j++)for(int i=0;i<s->w&&x+i<SW;i++)scr[(y+j)*SW+x+i]=scr[(y+j)*SW+x+i]>>1&0x7f7f7f;
 }
 static void paint(const char*help){
-	lay();wood();int w=tw();
-	for(int y=14;y<92;y++)for(int x=0;x<w;x++)scr[y*SW+x]=((x>>2)+(y>>2))&1?0x2a2024:0x2e2428;
-	for(int y=102;y<164;y++)for(int x=0;x<w;x++)scr[y*SW+x]=((x>>2)+(y>>2))&1?0x1c2a24:0x202e28;
-	bar(1,0,C_OPP);bar(0,163,C_ME);
-	rect(0,92,w,10,0x0c0a10);static const char*ph[]={"Upkeep","Draw","Main","Attack","Block","Main 2","End"};static const char*ps[]={"Up","Dr","M1","Atk","Blk","M2","End"};
-	for(int i=0;i<7;i++){int cw=w/7,on=i==G.phase;if(on)rect(i*cw,92,cw,10,G.turn?C_RED:C_GOLD);const char*s=opt_big?ps[i]:ph[i];text(i*cw+(cw-(int)strlen(s)*6)/2,92,s,on?0x180e14:C_DIM);}
+	lay();int w=tw();
+	static uint32_t bk[SW*SH];static int was=-1;int now=mc[0]*10+mc[1]*2+opt_big+1;      /* the two stone tables, drawn once */
+	if(was!=now){was=now;rect(0,0,SW,SH,0x08080c);mat(0,13,w,79,mc[1],MATC[mc[1]]);mat(0,103,w,60,mc[0],MATC[mc[0]]);stone(0,176,w,36,0x241c20,0);memcpy(bk,scr,sizeof bk);}
+	memcpy(scr,bk,sizeof bk);bar(1,0,C_OPP);bar(0,163,C_ME);
+	/* the strip of the phases: gold signs in their turn, blue in yours */
+	rect(0,92,w,11,0x08080c);static const char*ph[]={"Upkeep","Draw","Main","Attack","Block","Main 2","End"};
+	static const uint8_t ic[7][9]={{0x3e,0x41,0x40,0x40,0x44,0x4e,0x5f,0x44,0x38},{0x20,0x34,0x36,0x36,0x36,0x7f,0x7f,0x3e,0x1c},{0x1c,0x38,0x70,0x70,0x70,0x70,0x70,0x38,0x1c},{0x08,0x1c,0x1c,0x1c,0x1c,0x1c,0x7f,0x08,0x1c},{0x7f,0x77,0x77,0x41,0x77,0x77,0x36,0x1c,0x08},{0x1c,0x0e,0x07,0x07,0x07,0x07,0x07,0x0e,0x1c},{0x7f,0x41,0x22,0x14,0x08,0x14,0x2a,0x5d,0x7f}};
+	int st_=opt_big?18:36,px_=4;for(int i=0;i<7;i++){bool on=i==G.phase;uint32_t c=G.turn?0xd09030:0x4890d0;int cw=on?opt_big?64:84:st_;if(on){stone(px_-2,92,cw-2,11,G.turn?0xf0c860:0xa8d8f8,1);c=0x181008;text(px_+12,93,ph[i],c);}for(int j=0;j<9;j++)for(int q=0;q<8;q++)if(ic[i][j]>>q&1)rect(px_+q+(on?1:(cw-8)/2),93+j,1,1,c);px_+=cw;}
 	for(int k=0;k<ns;k++)if(k!=cur)draw_spot(k,false);
 	for(int k=0;k<G.bf.n;k++){int b=G.bf.c[k],a=G.c[b].blk;if(a<0)continue;int x0=-1,x1=-1,y0=0,y1=0;for(int q=0;q<ns;q++){if(sp[q].id==b){x0=sp[q].x+22;y0=sp[q].y;}if(sp[q].id==a){x1=sp[q].x+22;y1=sp[q].y;}}
 		if(x0<0||x1<0)continue;
 		int ya=y0<y1?y0+30:y1+30,yb=y0<y1?y1:y0,xa=y0<y1?x0:x1,xb=y0<y1?x1:x0,my=97;rect(xa,ya,2,my-ya,C_GOLD);rect(xa<xb?xa:xb,my,(xa<xb?xb-xa:xa-xb)+2,2,C_GOLD);rect(xb,my,2,yb-my,C_GOLD);}
 	if(cur>=0)draw_spot(cur,false);
+	if(aim_src>=0&&cur>=0){Spot*b=&sp[cur];int x1=b->x+b->w/2,y1=b->y+b->h/2;for(int k=0;k<ns;k++)if(sp[k].id==aim_src&&k!=cur&&legal&&has(legal,b->id)){int x0=sp[k].x+sp[k].w/2,y0=sp[k].y+sp[k].h/2,n=abs(x1-x0)>abs(y1-y0)?abs(x1-x0):abs(y1-y0);for(int i=0;i<=n&&n;i++)rect(x0+(x1-x0)*i/n,y0+(y1-y0)*i/n,1,1,0xffe840);}
+		if(legal&&has(legal,b->id))bullseye(x1,y1);}
 	/* the line under the hand: the chosen card, or what just happened */
 	rect(0,212,w,15,0x0c0a10);
 	if(note_t>0){note_t--;textn(4,214,w-6,msg,C_GOLD);}
@@ -112,9 +117,10 @@ static int target(int src,List*l,const char*what){
 	if(pl[1]){bn[nb]=G.name[1];bt[nb++]=PL(1);}if(pl[0]){bn[nb]="You";bt[nb++]=PL(0);}
 	if(onb.n){int fb=-1;for(int k=0;k<ns;k++)if(has(&onb,sp[k].id)){if(fb<0||G.c[sp[k].id].ctl>G.c[sp[fb].id].ctl)fb=k;}cur=fb;if(fb<0)b=0;}
 	if(b>=0&&!nb){legal=0;return -1;}
-	int r=-2,keepcur=cur;
+	int r=-2,keepcur=cur;aim_src=src;
 	while(r==-2){
 		if(b<0)keepcur=cur;
+		aim_src=b<0?src:-1;
 		paint("A Choose  X Read  B Cancel");
 		if(b>=0){Spot*s=keepcur>=0&&keepcur<ns?&sp[keepcur]:0;(void)s;}
 		int w=tw();panel(2,166,w-4,60);textn(10,171,w-62,D[G.c[src].def].name,C_GOLD);textn(10,183,w-62,what,C_INK);if(!opt_big)tile(G.c[src].def,w-52,172);
@@ -129,7 +135,7 @@ static int target(int src,List*l,const char*what){
 		else if(k&15||k&(B_L|B_R)){int o=cur;nav(k&15?k:k&B_L?B_UP:B_DOWN);if(cur==o&&k&(B_DOWN|B_R)&&nb)b=0;}
 		else if(k&B_Y&&nb)b=b<0?0:-1;
 	}
-	legal=0;return r;
+	legal=0;aim_src=-1;return r;
 }
 static const char*what(Eff*e,Def*d){
 	if(d&&d->aura)return "Enchant what?";
@@ -256,8 +262,10 @@ static void event(int e,int a,int b,const char*s){
 	case EV_TOP:if(b<0)break;paint("A Go on");panel(6,40,148,40);textn(14,48,132,a?G.name[1]:"You",C_GOLD);textn(14,61,132,D[G.c[b].def].name,C_INK);card(G.c[b].def,178,8,214,0);hold(slow*2);break;
 	default:break;}
 }
+int foe_color=-1;
 bool duel_screen(const int*m,int nm,const int*o,int no,int lm,int lo,const char*foe,int skill){
 	G.a[0]=&HUMAN;G.a[1]=&AI;ai_skill[1]=skill;G.ev=event;G.name[0]="You";G.name[1]=foe;concede=false;cur=-1;ns=0;legal=0;picked.n=0;note_t=0;
+	for(int p=0;p<2;p++){int n[5]={0},b=0;const int*d=p?o:m;for(int k=0;k<(p?no:nm);k++)for(int c=0;c<5;c++)n[c]+=D[d[k]].color>>c&1;for(int c=1;c<5;c++)if(n[c]>n[b])b=c;mc[p]=p&&foe_color>=0?foe_color:b;}    /* each table wears its deck's color */
 	duel(m,nm,o,no,lm,lo,rn(2));G.ev=0;bool won=!G.winner;concede=false;legal=0;
 	paint("");panel(70,84,180,48);centerh(94,won?"You win!":G.winner==2?"A draw":"You lose",won?C_GOLD:C_RED);char b[48];snprintf(b,48,"Turn %d",G.turnno);center(112,b,C_DIM);keys("A Go on");for(int k=0;!(k&(B_A|B_B|B_Y|B_START));)k=key();
 	return won;

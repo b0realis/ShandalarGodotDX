@@ -1,11 +1,12 @@
 /* Shandalar: an island of five colors, towns, roaming mages and five castles. */
 #include "ui.h"
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 #define WN 72
 #define TOWNS 14
 enum{WATER,PLAIN,SAND,SWAMP,HILL,WOODS};
-static uint8_t map[WN][WN],reg[WN][WN];static struct{int8_t x,y;}town[TOWNS],cas[5];
+static uint8_t map[WN][WN],reg[WN][WN],road[WN][WN];static struct{int8_t x,y;}town[TOWNS],cas[5];
 static struct{uint32_t seed;int x,y,gold,life,level,won,lost,castles,job,jobn,jobtown;bool on,done;Pile own,deck;}H;
 typedef struct{int x,y,col,tier,dir;bool on;}Mob;static Mob mob[7];
 static const char*TN[]={"Ardenvale","Brook","Candlewick","Dunmere","Elmsworth","Fallow","Greywater","Hollin","Ironford","Juniper","Kestrel","Lowmoor","Mistral","Northwatch"};
@@ -15,8 +16,6 @@ static const int DX[]={0,0,-1,1},DY[]={-1,1,0,0};
 /* the pixels: one letter one color */
 static const char*S_HERO[]={"................",".....aaaaa......","....aaaaaaa.....","....acccca......","....cbccbc......","....cccccc......",".....cccc.......","...ddddddddd....","..dddeddeddd....","..cddeddeddc....","..cddddddddc....","....dddddd......","....dd..dd......","....ff..ff......","...fff..fff.....","................"};
 static const char*S_MAGE[]={"................","......dd........",".....dddd.......","....dddddd......","...dddddddd.....","....gbggbg......","....gggggg...h..","...dddddddd..h..","..dddddddddd.h..","..ddededdeddch..","..cdddddddddch..","...dddddddd..h..","...dddddddd..h..","..dddddddddd.h..","..dddddddddd....","................"};
-static const char*S_TOWN[]={"................",".......a........","......aaa.......",".....aaaaa......","....aaaaaaa.a...","...aaaaaaaaaaa..","....cccccc.aaaa.","....cbccbcaaaaaa","....cccccc.cccc.","..a.cccccc.cbbc.",".aaacceecc.cccc.","aaaaaceecc.ceec.",".cc.cceecc.ceec.",".cc.cceecc.ceec.","ffffffffffffffff","................"};
-static const char*S_CAS[]={"..d..........d..","..dd.........dd.","..d....d.....d..",".aaa...dd...aaa.",".aaa..aad...aaa.",".aba..aaa...aba.",".aaa.a.a.a..aaa.",".aaaaaaaaaaaaaa.",".aaaaabaabaaaaa.",".abaaaaaaaaaaba.",".aaaaaaeeaaaaaa.",".aaaaaeeeeaaaaa.",".aaaaaeeeeaaaaa.",".aaaaaeeeeaaaaa.","ffffffffffffffff","................"};
 static const char*S_TREE[]={"................",".......a........","......aba.......",".....abaaa......",".....aaaba......","....abaaaaa.....","....aaabaaa.....","...aabaaaaba....","...aaaaabaaa....","..aabaaaaaaaa...","..aaaaabaaaba...",".......c........",".......c........","......ccc.......","................","................"};
 static const char*S_HILL[]={"................","................","......b.........",".....bbb........",".....bbab.......","....bbaab.......","....baaaab..b...","...bbaaaaa.bbb..","...baaaaaaabbab.","..bbaacaaaabaaa.","..baaaacaaaaaaca",".bbaacaaaacaaaaa",".baaaaaacaaaacaa","................","................","................"};
 static const char*S_REED[]={"................","................","....a...........","....a..a........","....a..a...b....",".....a.a..b.....",".....aa..b......","......a.b.......","..cccccccccc....",".cccdddcccccc...","..cccccccddcc...","....cccccc......","................","................","................","................"};
@@ -44,34 +43,49 @@ static void make_map(void){
 		if(nt<5){cas[nt].x=(int8_t)x;cas[nt].y=(int8_t)y;}else{town[nt-5].x=(int8_t)x;town[nt-5].y=(int8_t)y;}
 		nt++;
 	}
+	/* a road from each place to the nearest one before it */
+	memset(road,0,sizeof road);static int16_t from[WN*WN],qu[WN*WN];
+	for(int k=0;k<TOWNS+5;k++){
+		int sx=k<TOWNS?town[k].x:cas[k-TOWNS].x,sy=k<TOWNS?town[k].y:cas[k-TOWNS].y,a=0,b=0,hit=-1;memset(from,-1,sizeof from);qu[b++]=(int16_t)(sy*WN+sx);from[sy*WN+sx]=(int16_t)(sy*WN+sx);
+		while(k&&a<b&&hit<0){int p=qu[a++];for(int d=0;d<4;d++){int q=p%WN+DX[(d+(int)(hsh(p,1,s)&3))%4],t=p/WN+DY[(d+(int)(hsh(p,1,s)&3))%4];if(q<0||t<0||q>=WN||t>=WN||!map[t][q]||from[t*WN+q]>=0)continue;from[t*WN+q]=(int16_t)p;qu[b++]=(int16_t)(t*WN+q);if(road[t][q]){hit=t*WN+q;break;}}}
+		road[sy][sx]=1;while(hit>=0&&from[hit]!=hit){road[hit/WN][hit%WN]=1;hit=from[hit];}
+	}
 }
 static bool land(int px_,int py){int x=px_/16,y=py/16;return px_>=0&&py>=0&&x<WN&&y<WN&&map[y][x];}
 static bool footing(int x,int y){return land(x-4,y)&&land(x+4,y)&&land(x-4,y+4)&&land(x+4,y+4);}
 static int cards_owned(void);
 static void draw_world(int fr,int face){
 	static const uint32_t G1[]={0x204878,0x5c9c48,0xc4ac68,0x4c5444,0x8c7850,0x347838},G2[]={0x28588c,0x74b058,0xd4bc78,0x58604c,0x9c8860,0x3c8440};
+	static const int8_t wob[16]={0,0,1,1,1,1,0,0,0,0,-1,-1,-1,-1,0,0};
 	int cx=H.x-SW/2,cy=H.y-114;if(cx<0)cx=0;if(cy<0)cy=0;if(cx>WN*16-SW)cx=WN*16-SW;if(cy>WN*16-228)cy=WN*16-228;
 	for(int y=0;y<228;y++)for(int x=0;x<SW;x++){
 		int wx=cx+x,wy=cy+y,t=map[wy/16][wx/16];uint32_t h=hsh(wx>>1,wy>>1,5);uint32_t c=G1[t];
 		if(t==WATER){if(((wx>>2)+(wy>>1)*3+(fr>>4))%23==0)c=G2[0];if(wy>=16&&map[wy/16-1][wx/16]&&wy%16<3)c=0x183860;}
 		else{if(h%11==0)c=G2[t];if(t==PLAIN&&h%97==0)c=0xf0e070;if(!map[(wy+2)/16<WN?(wy+2)/16:wy/16][wx/16])c=0xd8c890;}
+		int tx=wx/16,ty=wy/16;
+		if(t&&road[ty][tx]){int u=wx&15,w=(wy&15)+wob[wx>>1&15],q=(wx&15)+wob[wy>>1&15];     /* the roads */
+			if((q-8)*(q-8)+(w-8)*(w-8)<9||(abs(w-8)<3&&((u<8&&tx&&road[ty][tx-1])||(u>=8&&tx<WN-1&&road[ty][tx+1])))||(abs(q-8)<3&&(((wy&15)<8&&ty&&road[ty-1][tx])||((wy&15)>=8&&ty<WN-1&&road[ty+1][tx]))))c=h%5==0?0x74502c:h%7==0?0xb08c58:0x966c40;}
 		scr[y*SW+x]=c;}
-	static const uint32_t PT[]={0x286830,0x409848,0x583820},PH[]={0x786448,0xc0ac88,0x54442c},PR[]={0x88a048,0xa8b860,0x30444c,0x506870},PP[]={0x3c8c40,0x7c5830,0xb09858},TP[]={0xa83c30,0x283040,0xe0d0a8,0,0x583820,0x786448};
+	static const uint32_t PT[]={0x286830,0x409848,0x583820},PH[]={0x786448,0xc0ac88,0x54442c},PR[]={0x88a048,0xa8b860,0x30444c,0x506870},PP[]={0x3c8c40,0x7c5830,0xb09858};
 	for(int y=cy/16;y<=(cy+227)/16;y++)for(int x=cx/16;x<=(cx+319)/16;x++){
 		int t=map[y][x];uint32_t h=hsh(x,y,H.seed+9);int sx=x*16-cx,sy=y*16-cy;bool site=false;
-		for(int k=0;k<TOWNS;k++)if(town[k].x==x&&town[k].y==y){sprite(sx,sy,S_TOWN,TP,false);site=true;}
-		for(int k=0;k<5;k++)if(cas[k].x==x&&cas[k].y==y){uint32_t p[]={H.castles>>k&1?0x605850:0xa8a098,0x202028,0,H.castles>>k&1?0x605850:COLR[k]+0x181818,0x302018,0x584838};sprite(sx,sy,S_CAS,p,false);site=true;}
+		for(int k=0;k<TOWNS;k++)if(abs(town[k].x-x)<2&&town[k].y-y>=-1&&town[k].y-y<2)site=true;
+		for(int k=0;k<5;k++)if(abs(cas[k].x-x)<2&&cas[k].y-y>=-1&&cas[k].y-y<3)site=true;
+		if(road[y][x])site=true;
 		if(site)continue;
 		if(t==WOODS&&h%5<3)sprite(sx,sy,S_TREE,PT,h&64);else if(t==HILL&&h%5<2)sprite(sx,sy,S_HILL,PH,h&64);else if(t==SWAMP&&h%5<2)sprite(sx,sy,S_REED,PR,h&64);else if(t==SAND&&h%6<1)sprite(sx,sy,S_PALM,PP,h&64);else if(t==PLAIN&&h%14==0)sprite(sx,sy,S_TREE,PT,false);
 	}
+	/* red roofs for a town, straw for a village; a beaten castle has lost its color */
+	for(int k=0;k<TOWNS;k++){int id=k%3==2?P_VILLAGE:P_TOWN;blit(id,town[k].x*16-cx+8-spr_w(id)/2,town[k].y*16-cy+20-spr_h(id),false);}
+	for(int k=0;k<5;k++){int x0=cas[k].x*16-cx-16,y0=cas[k].y*16-cy-32;blit(P_CASTLE_W+k,x0,y0,false);if(H.castles>>k&1)for(int j=0;j<50;j++)for(int i=0;i<48;i++){int X=x0+i,Y=y0+j;if(X>=0&&Y>=0&&X<SW&&Y<228&&(i^j)&1)scr[Y*SW+X]=scr[Y*SW+X]>>1&0x7f7f7f;}}
 	for(int k=0;k<7;k++)if(mob[k].on){uint32_t p[]={0,0x181018,0xd8a880,COLR[mob[k].col]+0x202020,C_GOLD,0,mob[k].tier?0x302830:0xd8a880,0xc8b080};if(mob[k].col==2)p[3]=0x6c5c80;sprite(mob[k].x-8-cx,mob[k].y-12-cy-((fr>>3)+k)%2,S_MAGE,p,mob[k].dir<0);}
 	uint32_t hp[]={0x70401c,0x181018,0xe8b888,0x3858a8,C_GOLD,0x402818};sprite(H.x-8-cx,H.y-12-cy,S_HERO,hp,face<0);
-	rect(0,0,SW,13,0x0c0a10);char b[96];snprintf(b,96,"Life %d   Gold %d   Cards %d",H.life,H.gold,cards_owned());text(4,2,b,C_INK);
+	stone(0,0,SW,13,0x1c242c,1);char b[96];snprintf(b,96,"Life %d   Gold %d   Cards %d",H.life,H.gold,cards_owned());text(4,2,b,C_INK);
 	for(int k=0;k<5;k++){if(H.castles>>k&1)rect(SW-47+k*9,2,9,9,C_GOLD);pip(SW-46+k*9,3,"WUBRG"[k]);}
 }
 static void overview(void){
 	rect(0,0,SW,228,C_BG);static const uint32_t c[]={0x204878,0x74b058,0xd4bc78,0x58604c,0x9c8860,0x347838};
-	for(int y=0;y<216;y++)for(int x=0;x<216;x++)scr[(y+6)*SW+6+x]=c[map[y/3][x/3]];
+	for(int y=0;y<216;y++)for(int x=0;x<216;x++)scr[(y+6)*SW+6+x]=road[y/3][x/3]&&x%3==1&&y%3==1?0x7c5028:c[map[y/3][x/3]];
 	for(int k=0;k<TOWNS;k++)rect(6+town[k].x*3-1,6+town[k].y*3-1,5,5,0xe05040);
 	for(int k=0;k<5;k++){rect(6+cas[k].x*3-2,6+cas[k].y*3-2,8,8,0);rect(6+cas[k].x*3-1,6+cas[k].y*3-1,6,6,H.castles>>k&1?C_DIM:COLR[k]+0x202020);}
 	rect(6+H.x*3/16-2,6+H.y*3/16-2,5,5,0xffffff);texth(230,8,"Shandalar",C_GOLD);rect(232,30,5,5,0xffffff);text(242,28,"You",C_INK);rect(232,42,5,5,0xe05040);text(242,40,"Town",C_INK);
@@ -134,9 +148,8 @@ static int price(int d){
 static void visit(int t){
 	char b[160];static const char*it[]={"Buy cards","Sell cards","Edit deck","Ask for work","Leave"};int at=0;
 	for(;;){
-		wood();rect(0,14,SW,86,0x5c88b8);for(int x=0;x<SW;x++){int h=(int)(hsh(x>>4,t,3)%26)+8;rect(x,100-h,1,h,0x3c5c48);if(x%16==0){int q=(int)(hsh(x>>4,t,8)%3);if(q)for(int j=0;j<16;j++)for(int i=0;i<16;i++)if(S_TOWN[j][i]!='.'){static const uint32_t TP[]={0xa83c30,0x283040,0xe0d0a8,0,0x583820,0x786448};rect(x+i,84+j,1,1,TP[S_TOWN[j][i]-'a']);}}}
-		rect(0,0,SW,14,C_BLUE);texth(4,0,TN[t],C_GOLD);snprintf(b,160,"Life %d  Gold %d",H.life,H.gold);text(SW-4-(int)strlen(b)*6,2,b,C_INK);
-		at=menu(TN[t],it,5,at);
+		wood();title_bar(TN[t]);snprintf(b,160,"Life %d  Gold %d",H.life,H.gold);text(SW-5-(int)strlen(b)*6,3,b,C_INK);
+		at=menu("What will you do?",it,5,at);
 		if(at<0||at==4){save();return;}
 		if(at==0){
 			for(;;){int of[13],n=0;uint32_t w=hsh(t,H.won/3,H.seed);for(uint32_t k=0;n<8&&k<400;k++){int d=(int)(hsh((int)k,(int)w,77)%(uint32_t)ND);if(D[d].kw&(K_TOKEN|K_BASIC))continue;of[n++]=d;}
@@ -153,8 +166,8 @@ static void meet(Mob*m){
 	m->on=false;const char*n=FOE[m->col][m->tier];char b[96];int fee=20+m->tier*40;snprintf(b,96,"Pay %d gold to pass",fee);const char*it[]={"Duel","Pay to pass"};it[1]=b;
 	panel(60,30,200,36);centerh(41,n,C_GOLD);int r=H.gold>=fee?menu("Your way is barred",it,2,0):0;
 	if(r==1){H.gold-=fee;return;}
-	int cols=1<<m->col;if(m->tier)cols|=1<<((m->col+(rn(2)?1:4))%5);
-	fight(n,cols,m->tier,8+m->tier*4+H.level*2,true,-1);
+	foe_color=m->col;int cols=1<<m->col;if(m->tier)cols|=1<<((m->col+(rn(2)?1:4))%5);
+	fight(n,cols,m->tier,8+m->tier*4+H.level*2,true,-1);foe_color=-1;
 }
 static void roam(void){
 	for(int k=0;k<7;k++){
@@ -174,9 +187,9 @@ static void walk(void){
 	memset(mob,0,sizeof mob);
 	for(;;){
 		int held=0;draw_world(fr,face);
-		if(inside>=0){int w=(int)strlen(TN[inside])*8+16;panel((SW-w)/2,204,w,20);centerh(208,TN[inside],C_GOLD);}
+		if(inside>=0){int w=headw(TN[inside])+24;panel((SW-w)/2,204,w,21);centerh(208,TN[inside],C_GOLD);}
 		keys(inside>=0?"A Enter  X Map  START Menu":"X Map  Y Deck  START Menu");int k=key();held=pf_keys();fr++;
-		int sp=2,dx=held&B_LEFT?-1:held&B_RIGHT?1:0,dy=held&B_UP?-1:held&B_DOWN?1:0;if(map[H.y/16][H.x/16]==SWAMP||map[H.y/16][H.x/16]==HILL)sp=fr&1?2:1;
+		int sp=2,dx=held&B_LEFT?-1:held&B_RIGHT?1:0,dy=held&B_UP?-1:held&B_DOWN?1:0;if(!road[H.y/16][H.x/16]&&(map[H.y/16][H.x/16]==SWAMP||map[H.y/16][H.x/16]==HILL))sp=fr&1?2:1;
 		if(dx)face=dx;
 		while(sp-->0){if(dx&&footing(H.x+dx,H.y))H.x+=dx;if(dy&&footing(H.x,H.y+dy))H.y+=dy;}
 		if(dx||dy)roam();                      /* the world waits while you stand */
@@ -188,7 +201,7 @@ static void walk(void){
 		if(inside>=0&&k&B_A){visit(inside);continue;}
 		for(int c=0;c<5;c++)if(cas[c].x==H.x/16&&cas[c].y==H.y/16&&!(H.castles>>c&1)){
 			char b[160];snprintf(b,160,"The castle of the %s. Challenge its master?",LORD[c]);
-			if(ask(b,-1)&&fight(LORD[c],1<<c|1<<(c+1)%5,3,24+H.level*4,false,c)){H.castles|=1<<c;H.life+=2;say(LORD[c],"The castle falls. You have 2 more life for good.");save();
+			foe_color=c;bool won=ask(b,-1)&&fight(LORD[c],1<<c|1<<(c+1)%5,3,24+H.level*4,false,c);foe_color=-1;if(won){H.castles|=1<<c;H.life+=2;say(LORD[c],"The castle falls. You have 2 more life for good.");save();
 				if(H.castles==31&&!H.done){say("Arzakon","The seals are broken and Arzakon steps into Shandalar. Only you stand in the way.");
 					if(fight("Arzakon",31,3,40+H.level*10,false,9)){H.done=true;H.castles=31;save();wood();centerh(80,"Shandalar is free",C_GOLD);center(104,"You are its greatest mage.",C_INK);snprintf(b,160,"%d duels won, %d lost",H.won,H.lost);center(124,b,C_DIM);keys("A Go on");for(;;){int q=key();if(q&B_A)break;}}
 					else{H.castles&=~(1<<c);save();say("Arzakon","Arzakon withdraws, for now. One castle rises again.");}}}

@@ -5,3 +5,4 @@ decks/
 art.bin
 src/gen_cards.h
 pictures/
+__pycache__/

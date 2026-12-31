@@ -20,7 +20,7 @@ static void title(int at,int fr){
 	for(int k=0;k<46;k++){int x=(k*97+31)%SW,y=44+(k*53)%112;if(pic[y*SW+x]<TSKY-2&&(fr/12+k)%9)scr[y*SW+x]=k%4?0x8078b0:0xf0f0ff;}
 	for(int k=0;k<9;k++){int t=(fr+k*17)%70,x=172+k*17+t/2,y=112-t*(2+k%3)/3+(k*29)%23;if(x<SW&&y>42&&pic[y*SW+x]<TSKY)scr[y*SW+x]=t<40?0xffb040:0xb03818;}
 	static const char*it[]={"Shandalar","Duel","Deck Builder","Exit"};
-	panel(180,138,128,84);for(int k=0;k<4;k++){if(k==at){rect(186,145+k*18,116,16,0x6c2420);texth(190,146+k*18,">",C_GOLD);}texth(203,146+k*18,it[k],k==at?0xffffff:C_INK);}
+	rect(180,138,128,84,C_BG);frame(180,138,128,84,C_LINE);frame(182,140,124,80,0x3c3240);for(int k=0;k<4;k++)rect(k&1?306:180,k&2?220:138,2,2,C_GOLD);for(int k=0;k<4;k++){if(k==at){rect(186,145+k*18,116,16,0x6c2420);textb(190,146+k*18,">",C_GOLD);}textb(203,146+k*18,it[k],k==at?0xffffff:C_INK);}
 	keys("A Choose");
 }
 static const char*DN[]={"Deck 1","Deck 2","Deck 3"},*DFN[]={"deck1.txt","deck2.txt","deck3.txt"};
@@ -32,7 +32,7 @@ static void single(void){
 	int a=menu("Your deck",mine,4,0);if(a<0)return;int c=menu("Against",cn,6,5);if(c<0)return;int l=menu("How hard?",lv,3,1);if(l<0)return;
 	static int d[400],o[80];int n;if(a<3){Pile p;own_deck(a,&p);n=pile_list(&p,d);if(n<40){say("Duel","That deck needs at least 40 cards.");return;}}else n=deck_make(1<<rn(5)|1<<rn(5),40,2,d);
 	if(c==5)c=rn(5);
-	int m=deck_make(1<<c|1<<(c+1+rn(4))%5,40,1+l,o);duel_screen(d,n,o,m,20,20,foe[c],l);
+	int m=deck_make(1<<c|1<<(c+1+rn(4))%5,40,1+l,o);foe_color=c;duel_screen(d,n,o,m,20,20,foe[c],l);foe_color=-1;
 }
 int main(int argc,char**argv){
 	(void)argc;const char*h=getenv("DX_HOME");if(h)snprintf(home,sizeof home,"%s",h);

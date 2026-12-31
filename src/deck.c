@@ -38,9 +38,9 @@ void deck_builder(Pile*dk,const Pile*own,const char*title){
 		if(at>=n)at=n?n-1:0;
 		if(la>=m)la=m?m-1:0;
 		if(!m)side=0;
-		wood();rect(0,0,SW,14,C_BLUE);text(4,2,title,C_GOLD);char b[80];int x=4+(int)strlen(title)*6+8;
-		for(int c=0;c<5;c++){if(col==c)rect(x-1,2,9,10,C_GOLD);pip(x,3,"WUBRG"[c]);x+=10;}
-		text(x+2,2,col<0?"All":col==5?"Artifacts":col==6?"Lands":"",C_INK);int sz=pile_size(dk);snprintf(b,80,"%d cards",sz);text(SW-4-(int)strlen(b)*6,2,b,sz<40?C_RED:C_INK);
+		wood();title_bar(title);char b[80];int x=5+headw(title)+10;
+		for(int c=0;c<5;c++){if(col==c)rect(x-1,3,9,9,0xffffff);pip(x,4,"WUBRG"[c]);x+=10;}
+		text(x+2,3,col<0?"All":col==5?"Artifacts":col==6?"Lands":"",C_INK);int sz=pile_size(dk);snprintf(b,80,"%d cards",sz);text(SW-4-(int)strlen(b)*6-1,3,b,sz<40?C_RED:C_INK);
 		int top=at/4/5*5;
 		for(int i=top*4;i<n&&i<top*4+20;i++){int q=5+i%4*48,y=19+(i/4-top)*36;if(i==at)rect(q-2,y-2,48,34,side?C_DIM:C_GOLD);tile(all[i],q,y);if(dk->n[all[i]]){snprintf(b,80,"%d",dk->n[all[i]]);int w=(int)strlen(b)*6+2;rect(q+43-w,y+19,w,10,0x180e14);text(q+44-w,y+19,b,C_GOLD);}}
 		panel(198,16,120,184);int lt=la/17*17;

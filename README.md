@@ -17,6 +17,8 @@ It has the 897 cards of the 1997 game: the basic set, Fourth Edition, Arabian Ni
 |---|---|---|
 | ![A duel](docs/duel.png) | ![The island](docs/island.png) | ![The map](docs/map.png) |
 
+The look follows the 1997 game and ShandalarGodot: stone tables with the mana signs, a strip of phase signs, the swirl on a creature that just arrived. Every picture is drawn anew by the scripts in `tools`; nothing comes from the old game.
+
 ## Put it on a Miyoo Mini (Onion)
 
 1. Build it (see below), then copy the folder `build/miyoo/App/ShandalarGodotDX` to the `App` folder of your memory card.
@@ -89,6 +91,7 @@ The PC version is `build/pc/shandalargodot-dx`, the Miyoo folder is `build/miyoo
 | `src/plat_*.c` | One small file for each machine: see [docs/PORTING.md](docs/PORTING.md) |
 | `package/get_pictures.py` | Downloads the card pictures |
 | `tools/title.py` | Draws the title picture and the icon |
+| `tools/look.py` | Draws the stone tables, the letters, the towns and the castles |
 
 The checks:
 
